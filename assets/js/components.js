@@ -22,7 +22,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 const isYuumiPage = [
     "competences.html",
     "experiences.html",
-    "stagepremiere.html"
+    "stagepremiere.html",
+    "veille.html"
 ].includes(currentPage);
 
     const headerContainer = document.getElementById("header");

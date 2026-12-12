@@ -1,0 +1,640 @@
+
+/* =====================================
+   RESET GÉNÉRAL
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: #120D1C;
+    color: #F5EFFA;
+    overflow-x: hidden;
+}
+
+main {
+    width: 100%;
+    overflow: hidden;
+}
+
+.cv-container {
+    width: min(1100px, 90%);
+    margin: 0 auto;
+}
+
+/* =====================================
+   HERO
+===================================== */
+
+.cv-hero {
+    position: relative;
+    width: 100%;
+    min-height: 650px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 100px 8%;
+    overflow: hidden;
+
+    background: #120D1C;
+    text-align: center;
+}
+
+/* IMAGE DE FOND */
+
+.cv-hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-image: url("../images/hero-background-cv.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+/* VOILE SOMBRE */
+
+.cv-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 30%,
+            rgba(135, 61, 181, 0.3),
+            transparent 50%
+        ),
+        linear-gradient(
+            rgba(18, 13, 28, 0.45),
+            rgba(18, 13, 28, 0.75)
+        );
+
+    pointer-events: none;
+}
+
+/* CONTENU DU HERO */
+
+.cv-hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+/* PETIT TITRE */
+
+.cv-hero-tag {
+    display: inline-block;
+    margin-bottom: 22px;
+
+    color: #E19AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+/* GRAND TITRE */
+
+.cv-hero h1 {
+    width: 100%;
+    margin: 0 0 25px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(42px, 7vw, 76px);
+    font-weight: 800;
+    line-height: 1.1;
+
+    color: #F5EFFA;
+    text-align: center;
+
+    text-shadow: 0 0 30px rgba(215, 138, 255, 0.4);
+}
+
+/* PARAGRAPHE */
+
+.cv-hero-content p {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 30px;
+
+    color: #E1D6E8;
+    font-size: 17px;
+    line-height: 1.8;
+
+    text-align: center;
+}
+
+/* INFORMATIONS */
+
+.cv-hero-infos {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-bottom: 35px;
+
+    color: #D8CCDF;
+    font-size: 14px;
+    text-align: center;
+}
+
+.cv-separator {
+    color: #ED4B9B;
+}
+
+/* BOUTON */
+
+.cv-hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 15px 28px;
+
+    border: 1px solid #D78AFF;
+    border-radius: 5px;
+
+    background: linear-gradient(135deg, #873DB5, #59217D);
+
+    color: #FFFFFF;
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.cv-hero-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(215, 138, 255, 0.3);
+}
+
+/* =====================================
+   SECTIONS
+===================================== */
+
+.cv-section {
+    padding: 100px 0;
+    background: #120D1C;
+}
+
+.cv-section-alt {
+    background: #1D1429;
+}
+
+.cv-eyebrow {
+    display: inline-block;
+    margin-bottom: 15px;
+
+    color: #D78AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* =====================================
+   INTRODUCTION
+===================================== */
+
+.cv-intro {
+    max-width: 800px;
+    margin: 0 auto 55px;
+
+    text-align: center;
+}
+
+.cv-intro h2,
+.cv-section-heading h2,
+.cv-final-content h2 {
+    margin: 0 0 22px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 700;
+}
+
+.cv-intro p,
+.cv-section-heading p,
+.cv-final-content p {
+    color: #C9BDCF;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* =====================================
+   CARTES DE PRÉSENTATION
+===================================== */
+
+.cv-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.cv-highlight-card {
+    padding: 35px;
+
+    border: 1px solid rgba(215, 138, 255, 0.17);
+    border-radius: 12px;
+
+    background: #281936;
+
+    transition: 0.3s ease;
+}
+
+.cv-highlight-card:hover {
+    transform: translateY(-6px);
+
+    border-color: #D78AFF;
+
+    box-shadow: 0 12px 30px rgba(135, 61, 181, 0.18);
+}
+
+.cv-highlight-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+
+    margin-bottom: 25px;
+
+    border-radius: 10px;
+
+    background: rgba(135, 61, 181, 0.2);
+
+    color: #D78AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.cv-highlight-card h3 {
+    margin: 0 0 15px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 22px;
+}
+
+.cv-highlight-card p {
+    margin: 0;
+
+    color: #C9BDCF;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   TITRE SECTION CV
+===================================== */
+
+.cv-section-heading {
+    max-width: 780px;
+    margin: 0 auto 50px;
+
+    text-align: center;
+}
+
+/* =====================================
+   DOCUMENT PDF
+===================================== */
+
+.cv-document-card {
+    overflow: hidden;
+
+    border: 1px solid rgba(215, 138, 255, 0.22);
+    border-radius: 14px;
+
+    background: #281936;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.cv-document-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding: 25px 30px;
+
+    border-bottom: 1px solid rgba(215, 138, 255, 0.15);
+}
+
+.cv-document-title {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.cv-document-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 55px;
+
+    border-radius: 6px;
+
+    background: rgba(237, 75, 155, 0.15);
+
+    color: #ED4B9B;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.cv-document-title h3 {
+    margin: 0 0 5px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 19px;
+}
+
+.cv-document-title p {
+    margin: 0;
+
+    color: #AFA1B9;
+    font-size: 12px;
+}
+
+.cv-document-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #C9BDCF;
+    font-size: 12px;
+}
+
+.cv-document-status span {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: #D78AFF;
+
+    box-shadow: 0 0 10px #D78AFF;
+}
+
+.cv-pdf-viewer {
+    width: 100%;
+    height: 850px;
+
+    background: #F5EFFA;
+}
+
+.cv-pdf-viewer iframe {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    background: #FFFFFF;
+}
+
+.cv-document-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    padding: 25px 30px;
+
+    border-top: 1px solid rgba(215, 138, 255, 0.15);
+}
+
+.cv-document-footer p {
+    margin: 0;
+
+    color: #C9BDCF;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.cv-download-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 14px 22px;
+
+    border: 1px solid #D78AFF;
+    border-radius: 5px;
+
+    background: linear-gradient(135deg, #873DB5, #59217D);
+
+    color: #FFFFFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.cv-download-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px rgba(215, 138, 255, 0.25);
+}
+
+/* =====================================
+   CONCLUSION
+===================================== */
+
+.cv-final {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(135, 61, 181, 0.2),
+            transparent 70%
+        ),
+        #120D1C;
+}
+
+.cv-final-content {
+    max-width: 780px;
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+.cv-final-content h2 {
+    font-size: clamp(32px, 5vw, 50px);
+}
+
+.cv-final-content p {
+    margin-bottom: 30px;
+}
+
+.cv-final-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 15px 25px;
+
+    border: 1px solid #D78AFF;
+    border-radius: 5px;
+
+    background: rgba(135, 61, 181, 0.15);
+
+    color: #E19AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.cv-final-button:hover {
+    background: #873DB5;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+}
+
+/* =====================================
+   RESPONSIVE - TABLETTES
+===================================== */
+
+@media screen and (max-width: 900px) {
+
+    .cv-highlights {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cv-pdf-viewer {
+        height: 700px;
+    }
+
+}
+
+/* =====================================
+   RESPONSIVE - MOBILES
+===================================== */
+
+@media screen and (max-width: 650px) {
+
+    .cv-hero {
+        min-height: 600px;
+        padding: 80px 20px;
+    }
+
+    .cv-hero h1 {
+        font-size: 42px;
+    }
+
+    .cv-hero-content p {
+        font-size: 15px;
+    }
+
+    .cv-hero-infos {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .cv-section {
+        padding: 70px 0;
+    }
+
+    .cv-highlights {
+        grid-template-columns: 1fr;
+    }
+
+    .cv-highlight-card {
+        padding: 28px;
+    }
+
+    .cv-document-header,
+    .cv-document-footer {
+        padding: 20px;
+    }
+
+    .cv-document-status {
+        font-size: 11px;
+    }
+
+    .cv-pdf-viewer {
+        height: 550px;
+    }
+
+    .cv-download-button {
+        width: 100%;
+    }
+
+}
+
+/* =====================================
+   RESPONSIVE - PETITS ÉCRANS
+===================================== */
+
+@media screen and (max-width: 400px) {
+
+    .cv-container {
+        width: 92%;
+    }
+
+    .cv-hero h1 {
+        font-size: 35px;
+    }
+
+    .cv-hero-tag {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .cv-pdf-viewer {
+        height: 450px;
+    }
+
+}
