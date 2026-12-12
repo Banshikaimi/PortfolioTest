@@ -1,4 +1,8 @@
 
+/* =====================================================
+   GESTION DE L'ACCESSIBILITÉ : VISION
+===================================================== */
+
 (() => {
     "use strict";
 
@@ -20,6 +24,9 @@
         "reduce-motion": "reduceMotion"
     };
 
+    const FONT_SIZES = ["100", "125", "150"];
+    const CONTRAST_MODES = ["normal", "high"];
+
     let initialized = false;
 
     /* =========================================
@@ -30,10 +37,25 @@
         try {
             const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
 
+            if (!saved || typeof saved !== "object") {
+                return { ...DEFAULT_SETTINGS };
+            }
+
             return {
-                ...DEFAULT_SETTINGS,
-                ...(saved && typeof saved === "object" ? saved : {})
+                contrast: CONTRAST_MODES.includes(saved.contrast)
+                    ? saved.contrast
+                    : DEFAULT_SETTINGS.contrast,
+
+                fontSize: FONT_SIZES.includes(String(saved.fontSize))
+                    ? String(saved.fontSize)
+                    : DEFAULT_SETTINGS.fontSize,
+
+                spacing: saved.spacing === true,
+                readableFont: saved.readableFont === true,
+                focus: saved.focus === true,
+                reduceMotion: saved.reduceMotion === true
             };
+
         } catch {
             return { ...DEFAULT_SETTINGS };
         }
@@ -60,25 +82,21 @@
         const scale = Number(settings.fontSize) / 100;
 
         const elements = document.querySelectorAll(
-            "body *:not(script):not(style):not(svg):not(path)"
+            "h1, h2, h3, h4, h5, h6, p, a, button, label, li, " +
+            "small, strong, em, span, td, th, blockquote, figcaption, legend"
         );
 
-        // Première passe : mémoriser les tailles originales.
-        // On le fait avant toute modification pour éviter
-        // de récupérer des tailles déjà agrandies.
-
         elements.forEach(element => {
+
+            // Conserver la taille initiale une seule fois.
             if (!element.dataset.visionOriginalFontSize) {
-                const originalSize = window.getComputedStyle(element).fontSize;
+                const originalSize =
+                    window.getComputedStyle(element).fontSize;
 
                 element.dataset.visionOriginalFontSize =
                     parseFloat(originalSize);
             }
-        });
 
-        // Deuxième passe : appliquer le coefficient.
-
-        elements.forEach(element => {
             const originalSize = Number(
                 element.dataset.visionOriginalFontSize
             );
@@ -132,6 +150,7 @@
     ========================================= */
 
     function updateButtons() {
+
         document.querySelectorAll("[data-vision-contrast]").forEach(button => {
             button.setAttribute(
                 "aria-pressed",
@@ -177,15 +196,20 @@
        FERMETURE DU MENU
     ========================================= */
 
-    function closePanel() {
+    function closePanel(returnFocus = false) {
         const panel = document.getElementById("visionPanel");
         const toggle = document.getElementById("visionToggle");
 
-        if (!panel || !toggle) return;
+        if (!panel || !toggle || panel.hidden) return;
 
         panel.hidden = true;
 
         toggle.setAttribute("aria-expanded", "false");
+
+        // Rendre le focus au bouton après Échap.
+        if (returnFocus) {
+            toggle.focus();
+        }
     }
 
     /* =========================================
@@ -207,9 +231,14 @@
 
         initialized = true;
 
+        // Appliquer les préférences sauvegardées.
         applySettings();
 
-        /* Ouverture du menu */
+        // État initial du panneau.
+        panel.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+
+        /* OUVERTURE / FERMETURE */
 
         toggle.addEventListener("click", () => {
             const opening = panel.hidden;
@@ -222,7 +251,7 @@
             );
         });
 
-        /* Contraste */
+        /* CONTRASTE */
 
         widget.querySelectorAll("[data-vision-contrast]").forEach(button => {
             button.addEventListener("click", () => {
@@ -233,7 +262,7 @@
             });
         });
 
-        /* Taille du texte */
+        /* TAILLE DU TEXTE */
 
         widget.querySelectorAll("[data-vision-font]").forEach(button => {
             button.addEventListener("click", () => {
@@ -244,7 +273,7 @@
             });
         });
 
-        /* Options activables */
+        /* OPTIONS ACTIVABLES */
 
         widget.querySelectorAll("[data-vision-toggle]").forEach(button => {
             button.addEventListener("click", () => {
@@ -259,11 +288,13 @@
             });
         });
 
-        /* Réinitialisation */
+        /* RÉINITIALISATION */
 
-        reset.addEventListener("click", resetSettings);
+        reset.addEventListener("click", () => {
+            resetSettings();
+        });
 
-        /* Fermeture en cliquant ailleurs */
+        /* FERMETURE EN CLIQUANT AILLEURS */
 
         document.addEventListener("click", event => {
             if (!widget.contains(event.target)) {
@@ -271,11 +302,11 @@
             }
         });
 
-        /* Fermeture avec Échap */
+        /* FERMETURE AVEC ÉCHAP */
 
         document.addEventListener("keydown", event => {
-            if (event.key === "Escape") {
-                closePanel();
+            if (event.key === "Escape" && !panel.hidden) {
+                closePanel(true);
             }
         });
     }
@@ -286,22 +317,25 @@
 
     applySettings();
 
-    // Le header est chargé dynamiquement par components.js.
-
+    // Le header est chargé dynamiquement.
     const headerContainer = document.getElementById("header");
 
     if (headerContainer) {
+
         const observer = new MutationObserver(() => {
+
             if (headerContainer.querySelector("#visionToggle")) {
                 initializeVision();
                 observer.disconnect();
             }
+
         });
 
         observer.observe(headerContainer, {
             childList: true,
             subtree: true
         });
+
     } else {
         initializeVision();
     }

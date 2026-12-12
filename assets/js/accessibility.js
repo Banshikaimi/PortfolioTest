@@ -50,6 +50,15 @@
         });
     }
 
+    function closePanel(toggle, panel, returnFocus = false) {
+        panel.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+
+        if (returnFocus) {
+            toggle.focus();
+        }
+    }
+
     function initializeAccessibility() {
         if (initialized) return;
 
@@ -80,24 +89,22 @@
             button.addEventListener("click", () => {
                 applyMode(button.dataset.colorChoice);
 
-                panel.hidden = true;
-                toggle.setAttribute("aria-expanded", "false");
+                closePanel(toggle, panel);
+                toggle.focus();
             });
         });
 
         // Fermer en cliquant ailleurs.
         document.addEventListener("click", event => {
-            if (!widget.contains(event.target)) {
-                panel.hidden = true;
-                toggle.setAttribute("aria-expanded", "false");
+            if (!widget.contains(event.target) && !panel.hidden) {
+                closePanel(toggle, panel);
             }
         });
 
         // Fermer avec Échap.
         document.addEventListener("keydown", event => {
-            if (event.key === "Escape") {
-                panel.hidden = true;
-                toggle.setAttribute("aria-expanded", "false");
+            if (event.key === "Escape" && !panel.hidden) {
+                closePanel(toggle, panel, true);
             }
         });
     }

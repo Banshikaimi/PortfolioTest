@@ -1,5 +1,11 @@
+
 <!-- Header commun : Pokéballs ordinateur et Master Ball mobile -->
 <header>
+
+    <!-- LIEN D'ACCÈS DIRECT AU CONTENU -->
+    <a class="skip-link" href="#main-content">
+        Aller au contenu principal
+    </a>
 
     <!-- =================================
          ACCESSIBILITÉ : DALTONISME
@@ -11,7 +17,7 @@
             class="accessibility-toggle"
             id="accessibilityToggle"
             type="button"
-            aria-label="Choisir une palette de couleurs"
+            aria-label="Ouvrir les réglages des couleurs"
             aria-expanded="false"
             aria-controls="accessibilityPanel"
         >
@@ -19,18 +25,31 @@
             <span>Accessibilité</span>
         </button>
 
-        <div class="accessibility-panel" id="accessibilityPanel" hidden>
+        <div
+            class="accessibility-panel"
+            id="accessibilityPanel"
+            hidden
+            aria-labelledby="accessibilityTitle"
+            aria-describedby="accessibilityDescription"
+        >
 
-            <h2 class="accessibility-panel-title">Adapter les couleurs</h2>
+            <h2 class="accessibility-panel-title" id="accessibilityTitle">
+                Adapter les couleurs
+            </h2>
 
-            <p class="accessibility-panel-description">
+            <p class="accessibility-panel-description" id="accessibilityDescription">
                 Choisis une palette adaptée à ta perception des couleurs.
                 Ton choix sera conservé sur les autres pages.
             </p>
 
-            <div class="accessibility-options" role="group" aria-label="Palettes de couleurs">
+            <div
+                class="accessibility-options"
+                role="group"
+                aria-label="Palettes de couleurs disponibles"
+            >
 
-                <button class="accessibility-option" type="button" data-color-choice="normal" aria-pressed="true">
+                <button class="accessibility-option" type="button"
+                    data-color-choice="normal" aria-pressed="true">
                     <span class="accessibility-option-label">
                         <span>Normal</span>
                         <small>Thème K/DA original</small>
@@ -44,7 +63,8 @@
                     <span class="accessibility-check" aria-hidden="true">✓</span>
                 </button>
 
-                <button class="accessibility-option" type="button" data-color-choice="protanopie" aria-pressed="false">
+                <button class="accessibility-option" type="button"
+                    data-color-choice="protanopie" aria-pressed="false">
                     <span class="accessibility-option-label">
                         <span>Protanopie</span>
                         <small>Bleu, cyan et doré</small>
@@ -58,7 +78,8 @@
                     <span class="accessibility-check" aria-hidden="true"></span>
                 </button>
 
-                <button class="accessibility-option" type="button" data-color-choice="deuteranopie" aria-pressed="false">
+                <button class="accessibility-option" type="button"
+                    data-color-choice="deuteranopie" aria-pressed="false">
                     <span class="accessibility-option-label">
                         <span>Deutéranopie</span>
                         <small>Indigo, lavande et doré</small>
@@ -72,7 +93,8 @@
                     <span class="accessibility-check" aria-hidden="true"></span>
                 </button>
 
-                <button class="accessibility-option" type="button" data-color-choice="tritanopie" aria-pressed="false">
+                <button class="accessibility-option" type="button"
+                    data-color-choice="tritanopie" aria-pressed="false">
                     <span class="accessibility-option-label">
                         <span>Tritanopie</span>
                         <small>Bordeaux, rose et vert d'eau</small>
@@ -101,7 +123,7 @@
             class="vision-toggle"
             id="visionToggle"
             type="button"
-            aria-label="Ouvrir les réglages pour la vision"
+            aria-label="Ouvrir les réglages pour améliorer le confort visuel"
             aria-expanded="false"
             aria-controls="visionPanel"
         >
@@ -109,54 +131,47 @@
             <span>Vision</span>
         </button>
 
-        <div class="vision-panel" id="visionPanel" hidden>
+        <div
+            class="vision-panel"
+            id="visionPanel"
+            hidden
+            aria-labelledby="visionTitle"
+            aria-describedby="visionDescription"
+        >
 
-            <h2 class="vision-panel-title">Adapter la vision</h2>
+            <h2 class="vision-panel-title" id="visionTitle">
+                Adapter la vision
+            </h2>
 
-            <p class="vision-panel-description">
+            <p class="vision-panel-description" id="visionDescription">
                 Personnalise l'affichage pour améliorer le confort de lecture.
             </p>
 
-            <!-- CONTRASTE -->
-
-            <section class="vision-section">
-                <h3>Contraste</h3>
+            <section class="vision-section" aria-labelledby="visionContrastTitle">
+                <h3 id="visionContrastTitle">Contraste</h3>
 
                 <div class="vision-button-group" role="group" aria-label="Niveau de contraste">
                     <button type="button" data-vision-contrast="normal" aria-pressed="true">
                         Normal
                     </button>
-
                     <button type="button" data-vision-contrast="high" aria-pressed="false">
                         Contraste élevé
                     </button>
                 </div>
             </section>
 
-            <!-- TAILLE DU TEXTE -->
-
-            <section class="vision-section">
-                <h3>Taille du texte</h3>
+            <section class="vision-section" aria-labelledby="visionFontTitle">
+                <h3 id="visionFontTitle">Taille du texte</h3>
 
                 <div class="vision-button-group" role="group" aria-label="Taille du texte">
-                    <button type="button" data-vision-font="100" aria-pressed="true">
-                        100 %
-                    </button>
-
-                    <button type="button" data-vision-font="125" aria-pressed="false">
-                        125 %
-                    </button>
-
-                    <button type="button" data-vision-font="150" aria-pressed="false">
-                        150 %
-                    </button>
+                    <button type="button" data-vision-font="100" aria-pressed="true">100 %</button>
+                    <button type="button" data-vision-font="125" aria-pressed="false">125 %</button>
+                    <button type="button" data-vision-font="150" aria-pressed="false">150 %</button>
                 </div>
             </section>
 
-            <!-- ESPACEMENT -->
-
-            <section class="vision-section">
-                <h3>Espacement du texte</h3>
+            <section class="vision-section" aria-labelledby="visionSpacingTitle">
+                <h3 id="visionSpacingTitle">Espacement du texte</h3>
 
                 <button
                     class="vision-option-button"
@@ -168,10 +183,8 @@
                 </button>
             </section>
 
-            <!-- POLICE -->
-
-            <section class="vision-section">
-                <h3>Police de caractères</h3>
+            <section class="vision-section" aria-labelledby="visionReadableTitle">
+                <h3 id="visionReadableTitle">Police de caractères</h3>
 
                 <button
                     class="vision-option-button"
@@ -183,10 +196,8 @@
                 </button>
             </section>
 
-            <!-- REPÈRES VISUELS -->
-
-            <section class="vision-section">
-                <h3>Repères visuels</h3>
+            <section class="vision-section" aria-labelledby="visionFocusTitle">
+                <h3 id="visionFocusTitle">Repères visuels</h3>
 
                 <button
                     class="vision-option-button"
@@ -198,10 +209,8 @@
                 </button>
             </section>
 
-            <!-- ANIMATIONS -->
-
-            <section class="vision-section">
-                <h3>Animations</h3>
+            <section class="vision-section" aria-labelledby="visionMotionTitle">
+                <h3 id="visionMotionTitle">Animations</h3>
 
                 <button
                     class="vision-option-button"
@@ -212,8 +221,6 @@
                     Réduire les animations
                 </button>
             </section>
-
-            <!-- RÉINITIALISATION -->
 
             <button
                 class="vision-reset"
@@ -234,92 +241,92 @@
     <nav class="navigation" aria-label="Navigation principale">
 
         <a href="#" class="nav-item" data-route="index.html">
-            <div class="pokeball">
-                <div class="outline"></div>
-                <div class="top"></div>
-                <div class="bottom"></div>
-                <div class="center"></div>
-            </div>
+            <span class="pokeball" aria-hidden="true">
+                <span class="outline"></span>
+                <span class="top"></span>
+                <span class="bottom"></span>
+                <span class="center"></span>
+            </span>
             <span class="label">Accueil</span>
         </a>
 
         <a href="#" class="nav-item" data-route="pages/competences.html">
-            <div class="pokeball">
-                <div class="outline"></div>
-                <div class="top"></div>
-                <div class="bottom"></div>
-                <div class="center"></div>
-            </div>
+            <span class="pokeball" aria-hidden="true">
+                <span class="outline"></span>
+                <span class="top"></span>
+                <span class="bottom"></span>
+                <span class="center"></span>
+            </span>
             <span class="label">Compétences</span>
         </a>
 
         <a href="#" class="nav-item" data-route="pages/projets.html">
-            <div class="pokeball">
-                <div class="outline"></div>
-                <div class="top"></div>
-                <div class="bottom"></div>
-                <div class="center"></div>
-            </div>
+            <span class="pokeball" aria-hidden="true">
+                <span class="outline"></span>
+                <span class="top"></span>
+                <span class="bottom"></span>
+                <span class="center"></span>
+            </span>
             <span class="label">Projets</span>
         </a>
 
         <a href="#" class="nav-item" data-route="pages/experiences.html">
-            <div class="pokeball">
-                <div class="outline"></div>
-                <div class="top"></div>
-                <div class="bottom"></div>
-                <div class="center"></div>
-            </div>
+            <span class="pokeball" aria-hidden="true">
+                <span class="outline"></span>
+                <span class="top"></span>
+                <span class="bottom"></span>
+                <span class="center"></span>
+            </span>
             <span class="label">Expériences</span>
         </a>
 
         <a href="#" class="nav-item" data-route="pages/cv.html">
-            <div class="pokeball">
-                <div class="outline"></div>
-                <div class="top"></div>
-                <div class="bottom"></div>
-                <div class="center"></div>
-            </div>
+            <span class="pokeball" aria-hidden="true">
+                <span class="outline"></span>
+                <span class="top"></span>
+                <span class="bottom"></span>
+                <span class="center"></span>
+            </span>
             <span class="label">CV</span>
         </a>
 
         <a href="#" class="nav-item" data-route="pages/stagepremiere.html">
-            <div class="pokeball">
-                <div class="outline"></div>
-                <div class="top"></div>
-                <div class="bottom"></div>
-                <div class="center"></div>
-            </div>
+            <span class="pokeball" aria-hidden="true">
+                <span class="outline"></span>
+                <span class="top"></span>
+                <span class="bottom"></span>
+                <span class="center"></span>
+            </span>
             <span class="label">Stage Première année</span>
         </a>
 
         <a href="#" class="nav-item" data-route="pages/stagedeuxieme.html">
-            <div class="pokeball">
-                <div class="outline"></div>
-                <div class="top"></div>
-                <div class="bottom"></div>
-                <div class="center"></div>
-            </div>
+            <span class="pokeball" aria-hidden="true">
+                <span class="outline"></span>
+                <span class="top"></span>
+                <span class="bottom"></span>
+                <span class="center"></span>
+            </span>
             <span class="label">Stage Deuxième année</span>
         </a>
 
         <a href="#" class="nav-item" data-route="pages/veille.html">
-            <div class="pokeball">
-                <div class="outline"></div>
-                <div class="top"></div>
-                <div class="bottom"></div>
-                <div class="center"></div>
-            </div>
+            <span class="pokeball" aria-hidden="true">
+                <span class="outline"></span>
+                <span class="top"></span>
+                <span class="bottom"></span>
+                <span class="center"></span>
+            </span>
             <span class="label">Veille</span>
         </a>
 
         <a href="#" class="nav-item" data-route="pages/contact.html">
-            <div class="pokeball">
-                <div class="outline"></div>
-                <div class="top"></div>
-                <div class="bottom"></div>
-                <div class="center"></div>
-            </div>
+            <span class="pokeball" aria-hidden="true">
+                <span class="outline"></span>
+                <span class="top"></span>
+                <span class="bottom"></span>
+                <span class="center"></span>
+            </span>
             <span class="label">Contact</span>
         </a>
 
@@ -336,37 +343,37 @@
             class="master-trigger"
             id="masterTrigger"
             type="button"
-            aria-label="Ouvrir le menu"
+            aria-label="Afficher ou masquer le menu de navigation"
             aria-expanded="false"
             aria-controls="masterLinks"
         >
 
-            <div class="masterball">
+            <span class="masterball" aria-hidden="true">
 
-                <div class="mb-top">
-                    <div class="mb-purple"></div>
-                    <div class="mb-pink"></div>
-                    <div class="mb-shadow"></div>
-                    <div class="mb-eyes"></div>
-                </div>
+                <span class="mb-top">
+                    <span class="mb-purple"></span>
+                    <span class="mb-pink"></span>
+                    <span class="mb-shadow"></span>
+                    <span class="mb-eyes"></span>
+                </span>
 
-                <div class="mb-bottom">
-                    <div class="mb-bottom-color"></div>
-                </div>
+                <span class="mb-bottom">
+                    <span class="mb-bottom-color"></span>
+                </span>
 
-                <div class="mb-center">
-                    <div class="mb-hamburger">
+                <span class="mb-center">
+                    <span class="mb-hamburger">
                         <span></span>
                         <span></span>
                         <span></span>
-                    </div>
-                </div>
+                    </span>
+                </span>
 
-            </div>
+            </span>
 
         </button>
 
-        <nav class="mb-links" id="masterLinks" aria-label="Menu principal">
+        <nav class="mb-links" id="masterLinks" aria-label="Navigation mobile">
             <a href="#" data-route="index.html">Accueil</a>
             <a href="#" data-route="pages/competences.html">Compétences</a>
             <a href="#" data-route="pages/projets.html">Projets</a>

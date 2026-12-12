@@ -755,3 +755,33 @@ header {
         display: block;
     }
 }
+
+/* =====================================
+   ACCESSIBILITÉ CLAVIER
+===================================== */
+
+/* Liens et boutons accessibles au clavier */
+header a:focus-visible,
+header button:focus-visible {
+    outline: 4px solid #FFFF00 !important;
+    outline-offset: 6px !important;
+    border-radius: 6px;
+}
+
+/* Navigation ordinateur */
+.nav-item:focus-visible {
+    outline: 4px solid #FFFF00;
+    outline-offset: 8px;
+}
+
+/* Menu mobile */
+.master-trigger:focus-visible {
+    outline: 4px solid #FFFF00;
+    outline-offset: 8px;
+}
+
+/* Liens du menu mobile */
+.mb-links a:focus-visible {
+    outline: 3px solid #FFFF00;
+    outline-offset: 3px;
+}

@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", async () => {
 
     // =====================================
@@ -35,8 +36,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         try {
             const headerUrl = basePath + "components/header.html";
 
-            console.log("Chargement du header :", headerUrl);
-
             const response = await fetch(headerUrl);
 
             if (!response.ok) {
@@ -52,12 +51,63 @@ document.addEventListener("DOMContentLoaded", async () => {
             headerContainer.innerHTML = html;
 
             // Corriger les liens de navigation
-            const navigationLinks =
-                headerContainer.querySelectorAll("[data-route]");
-
-            navigationLinks.forEach(link => {
+            headerContainer.querySelectorAll("[data-route]").forEach(link => {
                 link.href = basePath + link.dataset.route;
             });
+
+            // =====================================
+            // INITIALISATION ACCESSIBLE DU MENU MOBILE
+            // =====================================
+
+            const masterTrigger =
+                headerContainer.querySelector("#masterTrigger");
+
+            const masterLinks =
+                headerContainer.querySelector("#masterLinks");
+
+            if (masterTrigger && masterLinks) {
+
+                // Le menu est fermé au chargement
+                masterLinks.hidden = true;
+
+                masterTrigger.setAttribute("aria-expanded", "false");
+
+                masterTrigger.addEventListener("click", () => {
+
+                    const isOpening =
+                        masterTrigger.getAttribute("aria-expanded") !== "true";
+
+                    masterLinks.hidden = !isOpening;
+
+                    masterTrigger.setAttribute(
+                        "aria-expanded",
+                        String(isOpening)
+                    );
+
+                });
+
+                // Fermeture avec la touche Échap
+                masterTrigger.addEventListener("keydown", event => {
+
+                    if (event.key === "Escape") {
+                        masterLinks.hidden = true;
+                        masterTrigger.setAttribute("aria-expanded", "false");
+                        masterTrigger.focus();
+                    }
+
+                });
+
+                // Fermeture du menu après sélection d'une page
+                masterLinks.querySelectorAll("a").forEach(link => {
+
+                    link.addEventListener("click", () => {
+                        masterLinks.hidden = true;
+                        masterTrigger.setAttribute("aria-expanded", "false");
+                    });
+
+                });
+
+            }
 
             console.log("Header chargé correctement.");
 
@@ -87,6 +137,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             footerContainer.querySelectorAll("[data-route]").forEach(link => {
                 link.href = basePath + link.dataset.route;
             });
+
 
             // =====================================
             // AFFICHER YUUMI SUR CERTAINES PAGES
@@ -124,6 +175,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     characterText.textContent =
                         "Miaou ! Un petit coup de patte magique ? ✨";
                 }
+
             }
 
         } catch (error) {
