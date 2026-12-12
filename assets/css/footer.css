@@ -3,8 +3,9 @@
 
 .site-footer {
     position: relative;
-    background: #171923;
-    color: white;
+    background: #171323;
+    color: #F5EFFA;
+    border-top: 1px solid rgba(135, 61, 181, 0.25);
     padding: 45px 20px 20px;
     text-align: center;
     overflow: hidden;

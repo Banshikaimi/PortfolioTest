@@ -1,0 +1,808 @@
+
+/* =========================================
+   CONTACT - STYLE GENERAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: 'Space Grotesk', sans-serif;
+
+    background: #120D1C;
+    color: #F5EFFA;
+}
+
+main {
+    width: 100%;
+    overflow: hidden;
+}
+
+.contact-container {
+    width: min(1150px, 88%);
+    margin: 0 auto;
+}
+
+.contact-section-tag {
+    display: inline-block;
+
+    color: #D78AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   HERO CONTACT - RESEAU INTERACTIF
+========================================= */
+
+.contact-hero {
+    position: relative;
+
+    width: 100%;
+    min-height: 650px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(87, 33, 125, 0.35),
+            transparent 65%
+        ),
+        linear-gradient(
+            135deg,
+            #120D1C,
+            #281936 55%,
+            #120D1C
+        );
+}
+
+
+/* Canvas de l'animation */
+
+.contact-network-canvas {
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+
+/* Voile sombre */
+
+.contact-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(18, 13, 28, 0.45),
+            rgba(18, 13, 28, 0.12),
+            rgba(18, 13, 28, 0.45)
+        ),
+        linear-gradient(
+            0deg,
+            rgba(18, 13, 28, 0.7),
+            transparent 45%,
+            rgba(18, 13, 28, 0.3)
+        );
+}
+
+
+/* Contenu du Hero */
+
+.contact-hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 950px;
+
+    padding: 100px 25px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+/* Petit label */
+
+.contact-hero-tag {
+    color: #D78AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 20px;
+}
+
+
+/* Titre */
+
+.contact-hero-content h1 {
+    color: #F5EFFA;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+
+    line-height: 1.15;
+
+    margin: 0 0 25px;
+
+    text-shadow:
+        0 0 15px rgba(135, 61, 181, 0.8),
+        0 0 35px rgba(237, 75, 155, 0.35);
+}
+
+
+/* Description */
+
+.contact-hero-content p {
+    max-width: 700px;
+
+    color: #C9BDCF;
+
+    font-size: 1.1rem;
+    line-height: 1.8;
+
+    margin: 0 0 30px;
+}
+
+
+/* Informations du Hero */
+
+.contact-hero-infos {
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    color: #E19AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 0.9rem;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 35px;
+}
+
+.contact-separator {
+    color: #ED4B9B;
+}
+
+
+/* Bouton du Hero */
+
+.contact-hero-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 14px 28px;
+
+    color: #FFFFFF;
+
+    background: linear-gradient(
+        135deg,
+        #873DB5,
+        #ED4B9B
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.contact-hero-button:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 15px rgba(215, 138, 255, 0.5),
+        0 0 30px rgba(237, 75, 155, 0.3);
+}
+
+.contact-hero-button span {
+    font-size: 1.2rem;
+}
+
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.contact-intro {
+    padding: 100px 0;
+
+    text-align: center;
+
+    background: #120D1C;
+}
+
+.contact-intro h2 {
+    color: #F5EFFA;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+
+    margin: 0 0 25px;
+}
+
+.contact-intro p {
+    max-width: 800px;
+
+    margin: 0 auto;
+
+    color: #C9BDCF;
+
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   PARTIE PRINCIPALE
+========================================= */
+
+.contact-main {
+    padding: 100px 0;
+
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(135, 61, 181, 0.12),
+            transparent 35%
+        ),
+        #1D1429;
+}
+
+.contact-layout {
+    display: grid;
+
+    grid-template-columns: 0.9fr 1.1fr;
+
+    gap: 65px;
+
+    align-items: start;
+}
+
+
+/* =========================================
+   INFORMATIONS DE CONTACT
+========================================= */
+
+.contact-information h2,
+.contact-form-wrapper h2 {
+    color: #F5EFFA;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+
+    margin: 0 0 20px;
+}
+
+.contact-information-description,
+.contact-form-wrapper > p {
+    color: #C9BDCF;
+
+    font-size: 1rem;
+    line-height: 1.8;
+
+    margin-bottom: 35px;
+}
+
+
+/* Cartes de coordonnées */
+
+.contact-info-card {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 22px;
+
+    margin-bottom: 18px;
+
+    background: #281936;
+
+    border: 1px solid rgba(215, 138, 255, 0.16);
+    border-radius: 10px;
+
+    transition: 0.3s ease;
+}
+
+.contact-info-card:hover {
+    transform: translateX(6px);
+
+    border-color: #873DB5;
+
+    box-shadow:
+        0 0 18px rgba(135, 61, 181, 0.15);
+}
+
+
+/* Icônes */
+
+.contact-info-icon {
+    flex-shrink: 0;
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #FFFFFF;
+
+    background: linear-gradient(
+        135deg,
+        #873DB5,
+        #ED4B9B
+    );
+
+    border-radius: 8px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+
+/* Texte des cartes */
+
+.contact-info-card h3 {
+    color: #E19AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1rem;
+
+    margin: 0 0 7px;
+}
+
+.contact-info-card a {
+    color: #C9BDCF;
+
+    font-size: 0.95rem;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.contact-info-card a:hover {
+    color: #ED4B9B;
+}
+
+
+/* Note de disponibilité */
+
+.contact-information-note {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-top: 30px;
+    padding: 18px;
+
+    color: #C9BDCF;
+
+    background: rgba(135, 61, 181, 0.1);
+
+    border-left: 3px solid #D78AFF;
+    border-radius: 4px;
+
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.contact-information-note span {
+    color: #ED4B9B;
+}
+
+
+/* =========================================
+   FORMULAIRE
+========================================= */
+
+.contact-form-wrapper {
+    padding: 35px;
+
+    background: #281936;
+
+    border: 1px solid rgba(215, 138, 255, 0.2);
+    border-radius: 12px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.contact-form-wrapper > p {
+    margin-bottom: 30px;
+}
+
+
+/* Groupes du formulaire */
+
+.contact-form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-bottom: 22px;
+}
+
+.contact-form-group label {
+    color: #E19AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+
+/* Champs */
+
+.contact-form-group input,
+.contact-form-group textarea {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    color: #F5EFFA;
+
+    background: #1D1429;
+
+    border: 1px solid rgba(215, 138, 255, 0.2);
+    border-radius: 6px;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+.contact-form-group input::placeholder,
+.contact-form-group textarea::placeholder {
+    color: #8F809A;
+}
+
+.contact-form-group input:focus,
+.contact-form-group textarea:focus {
+    border-color: #D78AFF;
+
+    box-shadow:
+        0 0 12px rgba(135, 61, 181, 0.2);
+}
+
+.contact-form-group textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+
+/* Bouton d'envoi */
+
+.contact-submit-button {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 16px 25px;
+
+    color: #FFFFFF;
+
+    background: linear-gradient(
+        135deg,
+        #873DB5,
+        #ED4B9B
+    );
+
+    border: none;
+    border-radius: 6px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.contact-submit-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 18px rgba(215, 138, 255, 0.35);
+}
+
+.contact-submit-button span {
+    font-size: 1.2rem;
+}
+
+
+/* Message de statut */
+
+.contact-form-status {
+    min-height: 22px;
+
+    margin: 15px 0 0;
+
+    color: #D78AFF;
+
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.contact-form-legal {
+    margin: 10px 0 0;
+
+    color: #A99BB3;
+
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   CONCLUSION
+========================================= */
+
+.contact-end {
+    padding: 100px 0;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(87, 33, 125, 0.2),
+            transparent 65%
+        ),
+        #120D1C;
+}
+
+.contact-end h2 {
+    color: #F5EFFA;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+
+    margin: 0 0 25px;
+}
+
+.contact-end p {
+    max-width: 750px;
+
+    margin: 0 auto 35px;
+
+    color: #C9BDCF;
+
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.contact-end-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 14px 28px;
+
+    color: #FFFFFF;
+
+    background: transparent;
+
+    border: 1px solid #D78AFF;
+    border-radius: 6px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.contact-end-button:hover {
+    color: #FFFFFF;
+
+    background: #873DB5;
+
+    border-color: #873DB5;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 18px rgba(135, 61, 181, 0.35);
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLETTES
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+
+        gap: 55px;
+    }
+
+    .contact-information {
+        max-width: 700px;
+    }
+
+    .contact-form-wrapper {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILES
+========================================= */
+
+@media screen and (max-width: 650px) {
+
+    .contact-container {
+        width: 90%;
+    }
+
+    .contact-hero {
+        min-height: 600px;
+    }
+
+    .contact-hero-content {
+        padding: 80px 20px;
+    }
+
+    .contact-hero-tag {
+        font-size: 0.75rem;
+        letter-spacing: 3px;
+    }
+
+    .contact-hero-content h1 {
+        font-size: clamp(2rem, 9vw, 3.2rem);
+    }
+
+    .contact-hero-content p {
+        font-size: 0.95rem;
+    }
+
+    .contact-hero-infos {
+        gap: 10px;
+
+        font-size: 0.75rem;
+    }
+
+    .contact-intro,
+    .contact-main,
+    .contact-end {
+        padding: 75px 0;
+    }
+
+    .contact-form-wrapper {
+        padding: 25px 20px;
+    }
+
+    .contact-info-card {
+        padding: 18px;
+    }
+
+}
+
+
+/* =========================================
+   PETITS ECRANS
+========================================= */
+
+@media screen and (max-width: 400px) {
+
+    .contact-hero-infos {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .contact-separator {
+        display: none;
+    }
+
+    .contact-info-card {
+        gap: 12px;
+    }
+
+    .contact-info-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCTION DES ANIMATIONS
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .contact-hero-button,
+    .contact-info-card,
+    .contact-submit-button,
+    .contact-end-button {
+        transition: none;
+    }
+
+}

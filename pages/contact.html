@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | Mon Portfolio</title>
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Feuilles de style -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/header.css">
+    <link rel="stylesheet" href="../assets/css/footer.css">
+    <link rel="stylesheet" href="../assets/css/contact.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div id="header"></div>
+
+    <main>
+
+        <!-- =========================================
+             HERO CONTACT
+        ========================================== -->
+
+        <section class="contact-hero">
+
+            <!-- Réseau numérique interactif -->
+            <canvas
+                class="contact-network-canvas"
+                aria-hidden="true">
+            </canvas>
+
+            <!-- Voile sombre -->
+            <div class="contact-hero-overlay"></div>
+
+            <!-- Contenu -->
+            <div class="contact-hero-content">
+
+                <span class="contact-hero-tag">
+                    RESTONS EN CONTACT
+                </span>
+
+                <h1>ENTRONS EN CONTACT</h1>
+
+                <p>
+                    Une question, une opportunité ou simplement envie
+                    d'échanger ? N'hésitez pas à me contacter.
+                </p>
+
+                <div class="contact-hero-infos">
+                    <span>Échanges</span>
+                    <span class="contact-separator">✦</span>
+                    <span>Opportunités</span>
+                    <span class="contact-separator">✦</span>
+                    <span>Collaboration</span>
+                </div>
+
+                <a href="#contact-formulaire" class="contact-hero-button">
+                    Me contacter <span>↓</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             INTRODUCTION
+        ========================================== -->
+
+        <section class="contact-intro">
+
+            <div class="contact-container">
+
+                <span class="contact-section-tag">
+                    PRENONS CONTACT
+                </span>
+
+                <h2>Un projet ou une question ?</h2>
+
+                <p>
+                    Que ce soit pour discuter d'un projet informatique,
+                    échanger autour de mes compétences ou évoquer une
+                    éventuelle collaboration, je reste disponible pour
+                    répondre à vos messages.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             INFORMATIONS ET FORMULAIRE
+        ========================================== -->
+
+        <section class="contact-main" id="contact-formulaire">
+
+            <div class="contact-container">
+
+                <div class="contact-layout">
+
+                    <!-- Informations de contact -->
+                    <div class="contact-information">
+
+                        <span class="contact-section-tag">
+                            MES COORDONNÉES
+                        </span>
+
+                        <h2>Restons en contact</h2>
+
+                        <p class="contact-information-description">
+                            Vous pouvez utiliser les coordonnées
+                            ci-dessous pour me joindre ou retrouver
+                            mes différents profils.
+                        </p>
+
+
+                        <!-- Adresse e-mail -->
+                        <div class="contact-info-card">
+
+                            <div class="contact-info-icon">
+                                @
+                            </div>
+
+                            <div>
+                                <h3>Adresse e-mail</h3>
+
+                                <a href="mailto:tonadresse@email.com">
+                                    tonadresse@email.com
+                                </a>
+                            </div>
+
+                        </div>
+
+
+                        <!-- LinkedIn -->
+                        <div class="contact-info-card">
+
+                            <div class="contact-info-icon">
+                                IN
+                            </div>
+
+                            <div>
+                                <h3>LinkedIn</h3>
+
+                                <a
+                                    href="https://www.linkedin.com/"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Découvrir mon profil
+                                </a>
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-information-note">
+                            <span>✦</span>
+                            Je reste disponible pour échanger autour
+                            de projets et d'opportunités.
+                        </div>
+
+                    </div>
+
+
+                    <!-- Formulaire -->
+                    <div class="contact-form-wrapper">
+
+                        <span class="contact-section-tag">
+                            ENVOYER UN MESSAGE
+                        </span>
+
+                        <h2>Écrivez-moi</h2>
+
+                        <p>
+                            Remplissez le formulaire ci-dessous pour
+                            préparer votre message.
+                        </p>
+
+                        <form id="contactForm" class="contact-form">
+
+                            <div class="contact-form-group">
+
+                                <label for="contact-name">
+                                    Votre nom
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="contact-name"
+                                    name="name"
+                                    placeholder="Votre nom"
+                                    required>
+
+                            </div>
+
+
+                            <div class="contact-form-group">
+
+                                <label for="contact-email">
+                                    Votre adresse e-mail
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="contact-email"
+                                    name="email"
+                                    placeholder="exemple@email.com"
+                                    required>
+
+                            </div>
+
+
+                            <div class="contact-form-group">
+
+                                <label for="contact-subject">
+                                    Sujet
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="contact-subject"
+                                    name="subject"
+                                    placeholder="Objet de votre message"
+                                    required>
+
+                            </div>
+
+
+                            <div class="contact-form-group">
+
+                                <label for="contact-message">
+                                    Votre message
+                                </label>
+
+                                <textarea
+                                    id="contact-message"
+                                    name="message"
+                                    rows="6"
+                                    placeholder="Écrivez votre message ici..."
+                                    required>
+                                </textarea>
+
+                            </div>
+
+
+                            <button type="submit" class="contact-submit-button">
+                                Préparer mon message
+                                <span>→</span>
+                            </button>
+
+                            <p
+                                id="contact-form-status"
+                                class="contact-form-status"
+                                aria-live="polite">
+                            </p>
+
+                            <p class="contact-form-legal">
+                                Ce formulaire ouvrira votre logiciel de
+                                messagerie avec un message prérempli.
+                                L'envoi devra être confirmé depuis celui-ci.
+                            </p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             CONCLUSION
+        ========================================== -->
+
+        <section class="contact-end">
+
+            <div class="contact-container">
+
+                <span class="contact-section-tag">
+                    À BIENTÔT
+                </span>
+
+                <h2>Merci pour votre visite !</h2>
+
+                <p>
+                    N'hésitez pas à parcourir les autres pages de mon
+                    portfolio pour découvrir mon parcours, mes compétences
+                    et mes réalisations.
+                </p>
+
+                <a href="../index.html" class="contact-end-button">
+                    Retour à l'accueil
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <div id="footer"></div>
+
+
+    <!-- Scripts -->
+    <script src="../assets/js/components.js" data-base="../" defer></script>
+    <script src="../assets/js/contact.js" defer></script>
+
+</body>
+</html>
