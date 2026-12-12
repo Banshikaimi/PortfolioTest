@@ -1,0 +1,272 @@
+
+/* FOOTER */
+
+.site-footer {
+    position: relative;
+    background: #171923;
+    color: white;
+    padding: 45px 20px 20px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.footer-content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.footer-content p {
+    color: #b8bdca;
+    margin-bottom: 25px;
+}
+
+/* PIKACHU */
+
+.footer-pikachu {
+    position: relative;
+    width: 140px;
+    margin: 0 auto 25px;
+}
+
+.pikachu {
+    position: relative;
+    width: 100px;
+    height: 85px;
+    margin: auto;
+    background: #ffdf45;
+    border-radius: 48% 48% 45% 45%;
+    animation: pikachu-bounce 0.7s infinite alternate ease-in-out;
+}
+
+/* OREILLES */
+
+.pikachu-ear {
+    position: absolute;
+    top: -38px;
+    width: 22px;
+    height: 55px;
+    background: #ffdf45;
+    border: 2px solid #d5a928;
+    border-radius: 100% 100% 20% 20%;
+    z-index: -1;
+}
+
+.ear-left {
+    left: 10px;
+    transform: rotate(-25deg);
+}
+
+.ear-right {
+    right: 10px;
+    transform: rotate(25deg);
+}
+
+/* VISAGE */
+
+.pikachu-face {
+    position: relative;
+    height: 100%;
+}
+
+.eye {
+    position: absolute;
+    top: 28px;
+    width: 9px;
+    height: 12px;
+    background: #292929;
+    border-radius: 50%;
+}
+
+.eye-left {
+    left: 25px;
+}
+
+.eye-right {
+    right: 25px;
+}
+
+.cheek {
+    position: absolute;
+    top: 48px;
+    width: 15px;
+    height: 13px;
+    background: #ed6660;
+    border-radius: 50%;
+}
+
+.cheek-left {
+    left: 10px;
+}
+
+.cheek-right {
+    right: 10px;
+}
+
+/* BOUCHE ANIMÉE */
+
+.mouth {
+    position: absolute;
+    top: 47px;
+    left: 44px;
+    width: 12px;
+    height: 7px;
+    background: #8d3939;
+    border-radius: 50%;
+    animation: pikachu-sing 0.35s infinite alternate;
+}
+
+/* NOTES DE MUSIQUE */
+
+.music-notes span {
+    position: absolute;
+    color: #ffdf45;
+    font-size: 25px;
+    animation: music-float 1.8s infinite ease-out;
+}
+
+.music-notes span:nth-child(1) {
+    left: 0;
+    animation-delay: 0s;
+}
+
+.music-notes span:nth-child(2) {
+    right: 0;
+    animation-delay: 0.6s;
+}
+
+.music-notes span:nth-child(3) {
+    left: 50%;
+    animation-delay: 1.2s;
+}
+
+.singing-text {
+    color: #ffdf45;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-top: 15px;
+}
+
+/* BOUTONS */
+
+.footer-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.footer-btn {
+    padding: 12px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.linkedin {
+    background: #0a66c2;
+}
+
+.contact {
+    background: #7658d6;
+}
+
+.cv {
+    background: #d49b32;
+}
+
+.footer-btn:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.15);
+}
+
+/* BAS DU FOOTER */
+
+.footer-bottom {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid #343744;
+    color: #9298a7;
+    font-size: 0.85rem;
+}
+
+/* ANIMATIONS */
+
+@keyframes pikachu-bounce {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes pikachu-sing {
+    from {
+        height: 5px;
+        border-radius: 50%;
+    }
+    to {
+        height: 14px;
+        border-radius: 40%;
+    }
+}
+
+@keyframes music-float {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) rotate(0);
+    }
+    30% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-45px) rotate(25deg);
+    }
+}
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+    .pikachu,
+    .mouth,
+    .music-notes span {
+        animation: none;
+    }
+}
+
+
+/* =====================================
+   YUUMI - FOOTER COMPÉTENCES
+===================================== */
+
+.footer-yuumi {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.footer-yuumi[hidden],
+.footer-pikachu[hidden] {
+    display: none !important;
+}
+
+.yuumi-image {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    animation: yuumi-float 3s ease-in-out infinite;
+}
+
+@keyframes yuumi-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}

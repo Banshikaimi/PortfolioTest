@@ -1,0 +1,712 @@
+/* =====================================
+   STYLE GÉNÉRAL
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+header {
+    width: 100%;
+    height: 125px;
+    background: #18243a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 100;
+    transition: min-height .5s ease;
+}
+
+/* =====================================
+   NAVIGATION ORDINATEUR
+===================================== */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(35px, 7vw, 90px);
+}
+
+.nav-item {
+    width: 75px;
+    height: 75px;
+    position: relative;
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pokeball {
+    position: absolute;
+    inset: 0;
+}
+
+/* Contour noir */
+
+.outline {
+    position: absolute;
+    inset: 0;
+    background: black;
+
+    clip-path: polygon(
+        40% 0%, 60% 0%,
+        60% 10%, 80% 10%,
+        80% 20%, 90% 20%,
+        90% 40%, 100% 40%,
+        100% 60%, 90% 60%,
+        90% 80%, 80% 80%,
+        80% 90%, 60% 90%,
+        60% 100%, 40% 100%,
+        40% 90%, 20% 90%,
+        20% 80%, 10% 80%,
+        10% 60%, 0% 60%,
+        0% 40%, 10% 40%,
+        10% 20%, 20% 20%,
+        20% 10%, 40% 10%
+    );
+}
+
+/* Partie rouge */
+
+.top {
+    position: absolute;
+    inset: 0;
+    background: #f44336;
+
+    clip-path: polygon(
+        40% 0%, 60% 0%,
+        60% 10%, 80% 10%,
+        80% 20%, 90% 20%,
+        90% 40%, 100% 40%,
+        100% 50%, 0% 50%,
+        0% 40%, 10% 40%,
+        10% 20%, 20% 20%,
+        20% 10%, 40% 10%
+    );
+
+    z-index: 3;
+    transition: transform .6s ease;
+}
+
+/* Partie blanche */
+
+.bottom {
+    position: absolute;
+    inset: 0;
+    background: white;
+
+    clip-path: polygon(
+        0% 50%, 100% 50%,
+        100% 60%, 90% 60%,
+        90% 80%, 80% 80%,
+        80% 90%, 60% 90%,
+        60% 100%, 40% 100%,
+        40% 90%, 20% 90%,
+        20% 80%, 10% 80%,
+        10% 60%, 0% 60%
+    );
+
+    z-index: 3;
+    transition: transform .6s ease;
+}
+
+/* Bouton central */
+
+.center {
+    position: absolute;
+    width: 28%;
+    height: 28%;
+    top: 36%;
+    left: 36%;
+    background: white;
+    border: 5px solid black;
+    z-index: 4;
+    transition: opacity .3s;
+}
+
+/* Texte des Pokéballs */
+
+.label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) scale(.7);
+
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+    white-space: nowrap;
+
+    opacity: 0;
+    z-index: 5;
+
+    transition: all .4s ease .15s;
+    pointer-events: none;
+}
+
+/* Animation des Pokéballs */
+
+.nav-item:hover .top,
+.nav-item:focus-visible .top {
+    transform: translateY(-45px);
+}
+
+.nav-item:hover .bottom,
+.nav-item:focus-visible .bottom {
+    transform: translateY(45px);
+}
+
+.nav-item:hover .center,
+.nav-item:focus-visible .center {
+    opacity: 0;
+}
+
+.nav-item:hover .label,
+.nav-item:focus-visible .label {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* =====================================
+   MASTER BALL MOBILE
+===================================== */
+
+.mobile-menu {
+    display: none;
+    position: relative;
+    width: 110px;
+    height: 100px;
+}
+
+/* Bouton principal */
+
+.master-trigger {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    display: block;
+    z-index: 5;
+}
+
+.masterball {
+    position: absolute;
+    inset: 0;
+}
+
+/* Partie supérieure noire */
+
+.mb-top {
+    position: absolute;
+    inset: 0;
+
+    background: black;
+
+    clip-path: polygon(
+        40% 0%, 60% 0%,
+        60% 10%, 80% 10%,
+        80% 20%, 90% 20%,
+        90% 40%, 100% 40%,
+        100% 50%, 0% 50%,
+        0% 40%, 10% 40%,
+        10% 20%, 20% 20%,
+        20% 10%, 40% 10%
+    );
+
+    transition: transform .7s ease;
+    z-index: 3;
+}
+
+/* Couleur violette */
+
+.mb-purple {
+    position: absolute;
+    inset: 5px;
+
+    background: #8500cf;
+
+    clip-path: polygon(
+        40% 0%, 60% 0%,
+        60% 10%, 80% 10%,
+        80% 20%, 90% 20%,
+        90% 40%, 100% 40%,
+        100% 50%, 0% 50%,
+        0% 40%, 10% 40%,
+        10% 20%, 20% 20%,
+        20% 10%, 40% 10%
+    );
+}
+
+/* Grand M rose caractéristique */
+
+.mb-pink {
+    position: absolute;
+    inset: 0;
+
+    background: #f000d0;
+
+    clip-path: polygon(
+        20% 20%, 40% 20%,
+        40% 40%, 30% 40%,
+        30% 30%, 20% 30%,
+        20% 40%, 10% 40%,
+        10% 20%,
+        60% 20%, 80% 20%,
+        90% 20%, 90% 40%,
+        80% 40%, 80% 30%,
+        70% 30%, 70% 40%,
+        60% 40%, 60% 20%
+    );
+}
+
+/* Ombres violettes */
+
+.mb-shadow {
+    position: absolute;
+    inset: 0;
+
+    background: #58008c;
+
+    clip-path: polygon(
+        60% 20%, 80% 20%,
+        80% 30%, 90% 30%,
+        90% 50%, 70% 50%,
+        70% 40%, 60% 40%
+    );
+}
+
+/* Partie inférieure noire */
+
+.mb-bottom {
+    position: absolute;
+    inset: 0;
+
+    background: black;
+
+    clip-path: polygon(
+        0% 50%, 100% 50%,
+        100% 60%, 90% 60%,
+        90% 80%, 80% 80%,
+        80% 90%, 60% 90%,
+        60% 100%, 40% 100%,
+        40% 90%, 20% 90%,
+        20% 80%, 10% 80%,
+        10% 60%, 0% 60%
+    );
+
+    transition: transform .7s ease;
+    z-index: 3;
+}
+
+/* Partie blanche et grise */
+
+.mb-bottom-color {
+    position: absolute;
+    inset: 5px;
+
+    background: linear-gradient(
+        135deg,
+        white 0%,
+        white 55%,
+        #aaa 55%,
+        #aaa 100%
+    );
+
+    clip-path: polygon(
+        0% 50%, 100% 50%,
+        100% 60%, 90% 60%,
+        90% 80%, 80% 80%,
+        80% 90%, 60% 90%,
+        60% 100%, 40% 100%,
+        40% 90%, 20% 90%,
+        20% 80%, 10% 80%,
+        10% 60%, 0% 60%
+    );
+}
+
+/* Reflets blancs */
+
+.mb-eyes {
+    position: absolute;
+    inset: 0;
+
+    background: white;
+
+    clip-path: polygon(
+        30% 30%, 40% 30%,
+        40% 40%, 30% 40%,
+        70% 30%, 80% 30%,
+        80% 40%, 70% 40%
+    );
+}
+
+/* Bouton central */
+
+.mb-center {
+    position: absolute;
+    width: 28%;
+    height: 28%;
+    top: 36%;
+    left: 36%;
+
+    background: white;
+    border: 5px solid black;
+
+    z-index: 6;
+    transition: opacity .3s;
+}
+
+/* Hamburger dans le bouton */
+
+.mb-hamburger {
+    position: absolute;
+    inset: 4px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    align-items: center;
+}
+
+.mb-hamburger span {
+    width: 13px;
+    height: 2px;
+    background: black;
+    transition: .3s;
+}
+
+/* =====================================
+   ANIMATION MASTER BALL
+===================================== */
+
+.mobile-menu.open .mb-top {
+    transform: translateY(-70px);
+}
+
+.mobile-menu.open .mb-bottom {
+    transform: translateY(70px);
+}
+
+.mobile-menu.open .mb-center {
+    opacity: 0;
+}
+
+/* =====================================
+   MENU À L'INTÉRIEUR DE LA MASTER BALL
+===================================== */
+
+.mb-links {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    transform: translateX(-50%) scale(.8);
+
+    width: min(290px, 90vw);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    z-index: 4;
+
+    transition:
+        opacity .35s ease .2s,
+        transform .35s ease .2s;
+}
+
+/* Apparition des liens */
+
+.mobile-menu.open .mb-links {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateX(-50%) scale(1);
+}
+
+/* Liens */
+
+.mb-links a {
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+
+    padding: 4px 15px;
+
+    text-shadow: 1px 1px 2px black;
+
+    transition: color .2s, transform .2s;
+}
+
+.mb-links a:hover {
+    color: #ff45e5;
+    transform: scale(1.1);
+}
+
+/* =====================================
+   RESPONSIVE MOBILE
+===================================== */
+
+@media (max-width: 700px) {
+
+    header {
+        height: auto;
+        min-height: 125px;
+        padding: 12px 0;
+        align-items: flex-start;
+    }
+
+    header:has(.mobile-menu.open) {
+        min-height: 265px;
+    }
+
+    /* Cacher les 5 Pokéballs */
+
+    .navigation {
+        display: none;
+    }
+
+    /* Afficher la Master Ball */
+
+    .mobile-menu {
+        display: block;
+    }
+}
+
+/* =====================================
+   ACCESSIBILITÉ
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* =====================================
+   AMÉLIORATION DE LA MASTER BALL MOBILE
+   ===================================== */
+
+/* La Master Ball est désormais ronde et plus soignée */
+@media (max-width: 700px) {
+    header {
+        position: relative;
+        overflow: visible;
+        min-height: 125px;
+        height: auto;
+        padding: 0;
+        align-items: flex-start;
+        transition: min-height .65s ease;
+    }
+
+    header:has(.mobile-menu.open) {
+        min-height: var(--menu-open-height, 405px);
+    }
+
+    .mobile-menu {
+        position: relative;
+        width: 110px;
+        height: 100px;
+        margin: 0 auto;
+        z-index: 101;
+    }
+
+    .master-trigger {
+        width: 100px;
+        height: 100px;
+        position: relative;
+        z-index: 7;
+    }
+
+    .masterball {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .35));
+    }
+
+    /* Coque supérieure : elle reste toujours dans le header */
+    .mb-top {
+        inset: 0;
+        border-radius: 50%;
+        background: #171323;
+        clip-path: inset(0 0 44% 0);
+        transform: none !important;
+        transition: none;
+        overflow: hidden;
+    }
+
+    .mb-purple {
+        inset: 5px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #d65bff 0%, #9410d5 48%, #5b078e 100%);
+        clip-path: inset(0 0 44% 0);
+    }
+
+    /* Le M rose caractéristique */
+    .mb-pink {
+        inset: 0;
+        background: linear-gradient(135deg, #ff9cf4, #f000c8 55%, #a90091);
+        clip-path: polygon(
+            18% 19%, 39% 19%,
+            50% 34%, 61% 19%,
+            82% 19%, 82% 44%,
+            68% 44%, 68% 34%,
+            50% 51%, 32% 34%,
+            32% 44%, 18% 44%
+        );
+        filter: drop-shadow(1px 2px 1px rgba(45, 0, 55, .55));
+    }
+
+    .mb-shadow {
+        display: none;
+    }
+
+    .mb-eyes {
+        display: none;
+    }
+
+    /* Coque inférieure : elle descend à l'ouverture */
+    .mb-bottom {
+        inset: 0;
+        border-radius: 50%;
+        background: #171323;
+        clip-path: inset(44% 0 0 0);
+        transform: translateY(0);
+        transition: transform .75s cubic-bezier(.2, .75, .25, 1);
+        overflow: hidden;
+    }
+
+    .mb-bottom-color {
+        inset: 5px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #ffffff 0%, #f5f5f8 58%, #c9cbd3 100%);
+        clip-path: inset(44% 0 0 0);
+    }
+
+    /* Bouton central rond */
+    .mb-center {
+        width: 31%;
+        height: 31%;
+        top: 34.5%;
+        left: 34.5%;
+        border: 5px solid #171323;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #fff, #dfe1e8);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, .35);
+        z-index: 8;
+        transition: opacity .25s ease, transform .3s ease;
+    }
+
+    .mb-hamburger {
+        inset: 3px;
+        gap: 3px;
+    }
+
+    .mb-hamburger span {
+        width: 13px;
+        height: 2px;
+        border-radius: 2px;
+        background: #171323;
+    }
+
+    /* Ouverture : le haut ne bouge pas, seul le bas descend */
+    .mobile-menu.open .mb-top {
+        transform: none !important;
+    }
+
+    .mobile-menu.open .mb-bottom {
+        transform: translateY(var(--bottom-drop, 265px));
+    }
+
+    .mobile-menu.open .mb-center {
+        opacity: 0;
+        transform: scale(.65);
+        pointer-events: none;
+    }
+
+    /* Les liens prennent place entre les deux parties */
+    .mb-links {
+        top: 112px;
+        left: 50%;
+        width: min(280px, 86vw);
+        gap: 9px;
+        padding: 8px 0;
+        transform: translateX(-50%) translateY(-12px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        z-index: 6;
+        transition:
+            opacity .35s ease .18s,
+            transform .45s ease .12s,
+            visibility .35s;
+    }
+
+    .mobile-menu.open .mb-links {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .mb-links a {
+        display: block;
+        min-width: 155px;
+        padding: 9px 22px;
+        border: 2px solid rgba(255, 255, 255, .8);
+        border-radius: 22px;
+        background: linear-gradient(135deg, #9d19d6, #65009d);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, .25);
+        color: white;
+        font-size: 15px;
+        text-align: center;
+        text-shadow: none;
+        transition: transform .2s ease, background .2s ease;
+    }
+
+    .mb-links a:hover,
+    .mb-links a:focus-visible {
+        color: white;
+        background: linear-gradient(135deg, #ed39d0, #a900a0);
+        transform: scale(1.06);
+        outline: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .mobile-menu.open .mb-bottom {
+        transform: translateY(var(--bottom-drop, 265px));
+    }
+
+    header:has(.mobile-menu.open) {
+        min-height: var(--menu-open-height, 405px);
+    }
+
+    .mb-links a {
+        min-width: 145px;
+        padding: 8px 18px;
+    }
+}

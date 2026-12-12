@@ -1,0 +1,208 @@
+/* =====================================
+   HERO - PAGE COMPÉTENCES
+===================================== */
+
+.competences-hero {
+    min-height: 75vh;
+    padding: 120px 10%;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(18, 13, 32, 0.90),
+            rgba(18, 13, 32, 0.45)
+        ),
+        url("../images/hero-background-competences.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* =====================================
+   SECTION COMPÉTENCES
+===================================== */
+
+.competences-section {
+    padding: 110px 0;
+    background: #120D1C;
+}
+
+.competences-section .section-heading {
+    margin-bottom: 55px;
+}
+
+.competences-section .section-heading p {
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+/* =====================================
+   GRILLE DES COMPÉTENCES
+===================================== */
+
+.competences-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* =====================================
+   CARTES
+===================================== */
+
+.competences-grid .info-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 30px;
+
+    background: #281936;
+    border: 1px solid rgba(215, 138, 255, 0.15);
+    border-radius: 10px;
+
+    transition: 0.3s ease;
+}
+
+.competences-grid .info-card:hover {
+    transform: translateY(-7px);
+    border-color: #873DB5;
+
+    box-shadow: 0 10px 30px rgba(135, 61, 181, 0.2);
+}
+
+.competences-grid .card-icon {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 22px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.competences-grid .info-card h3 {
+    margin: 0 0 15px;
+    color: #E19AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 21px;
+}
+
+.competences-grid .info-card p {
+    margin: 0;
+    color: #C9BDCF;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   TECHNOLOGIES ET QUALITÉS
+===================================== */
+
+.competence-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.competence-technologies span {
+    display: inline-block;
+    padding: 7px 11px;
+
+    color: #E19AFF;
+    background: rgba(135, 61, 181, 0.16);
+
+    border: 1px solid rgba(215, 138, 255, 0.2);
+    border-radius: 5px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+.competence-technologies span:hover {
+    color: #FFFFFF;
+    background: #873DB5;
+    border-color: #873DB5;
+}
+
+/* =====================================
+   SECTION PROJETS
+===================================== */
+
+.competences-bottom {
+    padding: 80px 0;
+    text-align: center;
+
+    background: linear-gradient(
+        120deg,
+        #21152E,
+        #54266F,
+        #87345F
+    );
+}
+
+.competences-bottom h2 {
+    margin: 0 0 15px;
+    color: #FFFFFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+}
+
+.competences-bottom p {
+    margin: 0 0 30px;
+    color: #F0E4F4;
+
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media screen and (max-width: 900px) {
+
+    .competences-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    .competences-hero {
+        min-height: 65vh;
+        padding: 100px 7%;
+    }
+
+    .competences-section {
+        padding: 75px 0;
+    }
+
+    .competences-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .competences-grid .info-card {
+        padding: 25px;
+    }
+
+    .competences-bottom {
+        padding: 65px 0;
+    }
+
+}
