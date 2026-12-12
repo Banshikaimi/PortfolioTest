@@ -3,44 +3,51 @@
    STAGE PREMIERE ANNEE - STYLE GENERAL
 ========================================= */
 
+
+/* =========================================
+   HERO
+========================================= */
+
 .stage-hero {
     position: relative;
-    min-height: 570px;
+    min-height: 650px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-    text-align: center;
-    background: #120D1C;
-}
 
-.stage-hero-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
+    padding: 100px 8%;
+
+    background-image: url("../images/hero-background-stagepremiere.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
 }
 
 .stage-hero-overlay {
     position: absolute;
     inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(18, 13, 28, 0.80) 0%,
+        rgba(18, 13, 28, 0.60) 50%,
+        rgba(18, 13, 28, 0.80) 100%
+    );
+
     z-index: 1;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(18, 13, 28, .85),
-            rgba(29, 20, 41, .50),
-            rgba(18, 13, 28, .85)
-        );
 }
 
 .stage-hero-content {
     position: relative;
     z-index: 2;
-    width: min(950px, 90%);
-    padding: 110px 20px;
+
+    max-width: 850px;
+    width: 100%;
+
+    text-align: center;
 }
 
 .stage-hero-tag,
@@ -61,7 +68,7 @@
 }
 
 .stage-hero-content p {
-    color: #C9BDCF;
+    color: #F5EFFA;
     font-family: 'Space Grotesk', sans-serif;
     font-size: 1.15rem;
     max-width: 700px;
@@ -87,6 +94,7 @@
 .stage-hero-button {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 12px;
     padding: 14px 28px;
     background: linear-gradient(135deg, #873DB5, #ED4B9B);
@@ -763,11 +771,27 @@
     }
 
     .stage-hero {
-        min-height: 500px;
+        min-height: 550px;
+        padding: 80px 20px;
+        background-position: center;
     }
 
     .stage-hero-content {
-        padding: 80px 15px;
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .stage-hero-content h1 {
+        font-size: clamp(2.2rem, 10vw, 3.2rem);
+    }
+
+    .stage-hero-content p {
+        font-size: 1rem;
+    }
+
+    .stage-hero-infos {
+        gap: 10px;
+        font-size: .8rem;
     }
 
     .stage-info-grid,
@@ -809,10 +833,4 @@
         padding: 25px;
     }
 
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .stage-hero-video {
-        display: none;
-    }
 }

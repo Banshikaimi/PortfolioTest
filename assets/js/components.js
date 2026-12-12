@@ -5,15 +5,25 @@ document.addEventListener("DOMContentLoaded", async () => {
     // CONFIGURATION DES CHEMINS
     // =====================================
 
-    // Récupérer le chemin de base défini dans index.html
     const script = document.querySelector('script[data-base]');
+
     const basePath = script
         ? script.dataset.base
         : (window.location.pathname.includes("/pages/") ? "../" : "./");
 
-    // Détecter la page compétences
-    const isCompetencesPage =
-        window.location.pathname.endsWith("/competences.html");
+    // Récupérer le nom de la page actuelle
+    const currentPage = window.location.pathname
+        .split("/")
+        .filter(Boolean)
+        .pop()
+        ?.toLowerCase() || "index.html";
+
+    // Pages sur lesquelles Yuumi doit apparaître
+const isYuumiPage = [
+    "competences.html",
+    "experiences.html",
+    "stagepremiere.html"
+].includes(currentPage);
 
     const headerContainer = document.getElementById("header");
     const footerContainer = document.getElementById("footer");
@@ -40,8 +50,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 headerContainer.querySelectorAll("[data-route]");
 
             navigationLinks.forEach(link => {
-                const route = link.dataset.route;
-                link.href = basePath + route;
+                link.href = basePath + link.dataset.route;
             });
 
         } catch (error) {
@@ -66,32 +75,36 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             footerContainer.innerHTML = await response.text();
 
-            // Personnalisation sur la page compétences
-            if (isCompetencesPage) {
+            // =====================================
+            // AFFICHER YUUMI SUR CERTAINES PAGES
+            // =====================================
+
+            if (isYuumiPage) {
 
                 const pikachu =
-                    document.getElementById("footer-pikachu");
+                    footerContainer.querySelector("#footer-pikachu");
 
                 const yuumi =
-                    document.getElementById("footer-yuumi");
+                    footerContainer.querySelector("#footer-yuumi");
 
                 const characterText =
-                    document.getElementById("footer-character-text");
+                    footerContainer.querySelector("#footer-character-text");
 
                 const yuumiImage =
-                    document.querySelector(".yuumi-image");
+                    footerContainer.querySelector(".yuumi-image");
 
                 if (pikachu) {
                     pikachu.hidden = true;
+                    pikachu.style.display = "none";
                 }
 
                 if (yuumi) {
                     yuumi.hidden = false;
+                    yuumi.style.display = "";
                 }
 
                 if (yuumiImage) {
-                    yuumiImage.src =
-                        basePath + "assets/images/yuumi.png";
+                    yuumiImage.src = basePath + "assets/images/yuumi.png";
                 }
 
                 if (characterText) {
