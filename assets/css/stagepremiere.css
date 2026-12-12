@@ -1,0 +1,818 @@
+
+/* =========================================
+   STAGE PREMIERE ANNEE - STYLE GENERAL
+========================================= */
+
+.stage-hero {
+    position: relative;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    background: #120D1C;
+}
+
+.stage-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.stage-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(18, 13, 28, .85),
+            rgba(29, 20, 41, .50),
+            rgba(18, 13, 28, .85)
+        );
+}
+
+.stage-hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(950px, 90%);
+    padding: 110px 20px;
+}
+
+.stage-hero-tag,
+.stage-eyebrow {
+    color: #D78AFF;
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: .85rem;
+}
+
+.stage-hero-content h1 {
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    color: #F5EFFA;
+    margin: 20px 0;
+    text-shadow: 0 0 25px rgba(215, 138, 255, .5);
+}
+
+.stage-hero-content p {
+    color: #C9BDCF;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+.stage-hero-infos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #F5EFFA;
+    margin: 30px 0;
+    font-size: .9rem;
+}
+
+.stage-hero-separator {
+    color: #ED4B9B;
+}
+
+.stage-hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #873DB5, #ED4B9B);
+    color: white;
+    border-radius: 6px;
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.stage-hero-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px rgba(237, 75, 155, .4);
+}
+
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.stage-section,
+.stage-intro {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.stage-section-alt {
+    background: #1D1429;
+}
+
+.stage-section-heading {
+    margin-bottom: 45px;
+}
+
+.stage-section-heading h2 {
+    color: #F5EFFA;
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 12px 0;
+}
+
+.stage-heading-line {
+    width: 75px;
+    height: 4px;
+    background: linear-gradient(90deg, #873DB5, #ED4B9B);
+    border-radius: 10px;
+    margin-top: 18px;
+}
+
+.stage-section-description {
+    color: #C9BDCF;
+    max-width: 700px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.stage-intro-text {
+    color: #C9BDCF;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    max-width: 950px;
+    margin-bottom: 45px;
+}
+
+.stage-intro-text strong {
+    color: #D78AFF;
+}
+
+
+/* =========================================
+   CARTES INFORMATIONS
+========================================= */
+
+.stage-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stage-info-card {
+    padding: 28px 22px;
+    background: #281936;
+    border: 1px solid rgba(215, 138, 255, .18);
+    border-radius: 12px;
+    transition: .3s ease;
+}
+
+.stage-info-card:hover {
+    transform: translateY(-7px);
+    border-color: #D78AFF;
+    box-shadow: 0 10px 30px rgba(135, 61, 181, .2);
+}
+
+.stage-card-icon {
+    display: block;
+    font-size: 1.8rem;
+    color: #D78AFF;
+    margin-bottom: 20px;
+}
+
+.stage-card-label {
+    display: block;
+    font-family: 'Oxanium', sans-serif;
+    font-size: .75rem;
+    color: #ED4B9B;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.stage-info-card h3 {
+    color: #F5EFFA;
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.stage-info-card p {
+    color: #C9BDCF;
+    font-size: .9rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   PRESENTATION ENTREPRISE
+========================================= */
+
+.stage-company-layout,
+.stage-organization-layout,
+.stage-review-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.stage-company-visual {
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle, rgba(135,61,181,.25), transparent 65%),
+        #281936;
+    border: 1px solid rgba(215,138,255,.2);
+    border-radius: 16px;
+}
+
+.stage-company-visual-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.stage-company-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    border: 2px solid #D78AFF;
+    border-radius: 50%;
+    color: #F5EFFA;
+    font-family: 'Oxanium', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    box-shadow: 0 0 35px rgba(215,138,255,.3);
+}
+
+.stage-company-name {
+    color: #F5EFFA;
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.stage-company-subtitle {
+    color: #D78AFF;
+    font-size: .75rem;
+    letter-spacing: 3px;
+}
+
+.stage-company-content h3,
+.stage-organization-text h3 {
+    color: #F5EFFA;
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+.stage-company-content p,
+.stage-organization-text p {
+    color: #C9BDCF;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.stage-keyword-list,
+.stage-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.stage-keyword-list span,
+.stage-tag-list span {
+    padding: 7px 12px;
+    border: 1px solid rgba(215,138,255,.35);
+    border-radius: 30px;
+    color: #D78AFF;
+    background: rgba(135,61,181,.1);
+    font-size: .8rem;
+}
+
+
+/* =========================================
+   SYSTEME D'INFORMATION
+========================================= */
+
+.stage-si-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.stage-si-card {
+    padding: 30px;
+    background: #281936;
+    border: 1px solid rgba(215,138,255,.16);
+    border-radius: 12px;
+    transition: .3s ease;
+}
+
+.stage-si-card:hover {
+    transform: translateY(-5px);
+    border-color: #873DB5;
+}
+
+.stage-si-icon {
+    font-size: 2rem;
+    color: #D78AFF;
+    margin-bottom: 18px;
+}
+
+.stage-si-card h3 {
+    color: #F5EFFA;
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+}
+
+.stage-si-card p {
+    color: #C9BDCF;
+    line-height: 1.7;
+}
+
+.stage-si-card-wide {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+
+/* =========================================
+   ORGANISATION
+========================================= */
+
+.stage-organization-card {
+    padding: 35px;
+    background: #281936;
+    border: 1px solid rgba(215,138,255,.2);
+    border-radius: 15px;
+    text-align: center;
+}
+
+.stage-organization-person {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.stage-organization-role {
+    color: #ED4B9B;
+    font-family: 'Oxanium', sans-serif;
+    letter-spacing: 2px;
+    font-size: .75rem;
+}
+
+.stage-organization-card h3 {
+    color: #F5EFFA;
+    font-family: 'Oxanium', sans-serif;
+    margin: 12px 0;
+}
+
+.stage-organization-card p {
+    color: #C9BDCF;
+}
+
+.stage-organization-separator {
+    height: 1px;
+    background: rgba(215,138,255,.2);
+    margin: 25px 0;
+}
+
+.stage-organization-responsibilities {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.stage-organization-responsibilities span {
+    color: #D78AFF;
+    background: rgba(135,61,181,.15);
+    border-radius: 20px;
+    padding: 8px 13px;
+    font-size: .8rem;
+}
+
+
+/* =========================================
+   PROCESSUS DE TRAVAIL
+========================================= */
+
+.stage-positioning-intro {
+    color: #C9BDCF;
+    line-height: 1.8;
+    max-width: 850px;
+    margin-bottom: 40px;
+}
+
+.stage-process {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stage-process-step {
+    position: relative;
+    padding: 30px 22px;
+    background: #281936;
+    border: 1px solid rgba(215,138,255,.15);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.stage-process-number {
+    color: rgba(215,138,255,.3);
+    font-family: 'Oxanium', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.stage-process-icon {
+    font-size: 2rem;
+    color: #ED4B9B;
+    margin: 15px 0;
+}
+
+.stage-process-step h3 {
+    color: #F5EFFA;
+    font-family: 'Oxanium', sans-serif;
+    margin-bottom: 12px;
+}
+
+.stage-process-step p {
+    color: #C9BDCF;
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   MISSIONS
+========================================= */
+
+.stage-missions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.stage-mission-card {
+    padding: 30px;
+    background: #281936;
+    border: 1px solid rgba(215,138,255,.18);
+    border-radius: 14px;
+    transition: .3s ease;
+}
+
+.stage-mission-card:hover {
+    border-color: #D78AFF;
+    box-shadow: 0 12px 35px rgba(135,61,181,.15);
+}
+
+.stage-mission-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.stage-mission-number {
+    color: #ED4B9B;
+    font-family: 'Oxanium', sans-serif;
+    font-size: .8rem;
+    letter-spacing: 2px;
+}
+
+.stage-mission-icon {
+    font-size: 2rem;
+    color: #D78AFF;
+}
+
+.stage-mission-card h3 {
+    color: #F5EFFA;
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1.45rem;
+    margin-bottom: 25px;
+}
+
+.stage-mission-block {
+    margin-bottom: 22px;
+}
+
+.stage-mission-block h4,
+.stage-mission-result h4,
+.stage-mission-difficulty h4 {
+    color: #D78AFF;
+    font-family: 'Oxanium', sans-serif;
+    font-size: .95rem;
+    margin-bottom: 9px;
+}
+
+.stage-mission-block p,
+.stage-mission-result p,
+.stage-mission-difficulty p {
+    color: #C9BDCF;
+    line-height: 1.7;
+    font-size: .9rem;
+}
+
+.stage-mission-block ul {
+    padding-left: 20px;
+    color: #C9BDCF;
+    line-height: 1.9;
+    font-size: .9rem;
+}
+
+.stage-mission-block li::marker {
+    color: #ED4B9B;
+}
+
+.stage-mission-result,
+.stage-mission-difficulty {
+    padding: 17px;
+    margin-top: 20px;
+    border-radius: 8px;
+    background: rgba(135,61,181,.12);
+}
+
+.stage-mission-difficulty {
+    background: rgba(237,75,155,.07);
+    border-left: 3px solid #ED4B9B;
+}
+
+
+/* =========================================
+   BILAN PERSONNEL
+========================================= */
+
+.stage-review-main {
+    position: relative;
+    padding: 40px;
+    background: #281936;
+    border: 1px solid rgba(215,138,255,.2);
+    border-radius: 15px;
+}
+
+.stage-review-quote {
+    display: block;
+    color: #ED4B9B;
+    font-family: Georgia, serif;
+    font-size: 5rem;
+    line-height: .8;
+}
+
+.stage-review-main h3 {
+    color: #F5EFFA;
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1.6rem;
+    margin: 20px 0;
+}
+
+.stage-review-main p {
+    color: #C9BDCF;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.stage-review-skills {
+    padding: 30px;
+    background: #281936;
+    border-radius: 15px;
+    border: 1px solid rgba(215,138,255,.2);
+}
+
+.stage-review-skills h3 {
+    color: #F5EFFA;
+    font-family: 'Oxanium', sans-serif;
+    margin-bottom: 25px;
+}
+
+.stage-review-skill {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    color: #C9BDCF;
+    border-bottom: 1px solid rgba(215,138,255,.15);
+}
+
+.stage-skill-symbol {
+    color: #ED4B9B;
+}
+
+
+/* =========================================
+   COMPETENCES BTS
+========================================= */
+
+.stage-bts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.stage-bts-card {
+    display: flex;
+    gap: 22px;
+    padding: 25px;
+    background: #281936;
+    border: 1px solid rgba(215,138,255,.16);
+    border-radius: 12px;
+}
+
+.stage-bts-card-wide {
+    grid-column: 1 / -1;
+}
+
+.stage-bts-code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, #873DB5, #ED4B9B);
+    border-radius: 10px;
+    color: white;
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+}
+
+.stage-bts-card h3 {
+    color: #F5EFFA;
+    font-family: 'Oxanium', sans-serif;
+    margin-bottom: 12px;
+}
+
+.stage-bts-card ul {
+    color: #C9BDCF;
+    padding-left: 18px;
+    line-height: 1.8;
+    font-size: .9rem;
+}
+
+.stage-bts-card li::marker {
+    color: #ED4B9B;
+}
+
+
+/* =========================================
+   DOCUMENT
+========================================= */
+
+.stage-document-section {
+    padding: 90px 0;
+    background: #120D1C;
+}
+
+.stage-document-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 40px;
+    background: linear-gradient(120deg, #281936, #3B1C4E);
+    border: 1px solid rgba(215,138,255,.3);
+    border-radius: 15px;
+}
+
+.stage-document-icon {
+    font-size: 3rem;
+    color: #D78AFF;
+}
+
+.stage-document-content {
+    flex: 1;
+}
+
+.stage-document-content h2 {
+    color: #F5EFFA;
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1.8rem;
+    margin: 10px 0;
+}
+
+.stage-document-content p {
+    color: #C9BDCF;
+    line-height: 1.7;
+}
+
+.stage-document-button {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 22px;
+    color: white;
+    background: linear-gradient(135deg, #873DB5, #ED4B9B);
+    border-radius: 6px;
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .3s ease;
+}
+
+.stage-document-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px rgba(237,75,155,.3);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .stage-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stage-process {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stage-company-layout,
+    .stage-organization-layout,
+    .stage-review-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .stage-section,
+    .stage-intro {
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .stage-hero {
+        min-height: 500px;
+    }
+
+    .stage-hero-content {
+        padding: 80px 15px;
+    }
+
+    .stage-info-grid,
+    .stage-si-grid,
+    .stage-process,
+    .stage-missions-grid,
+    .stage-bts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stage-si-card-wide,
+    .stage-bts-card-wide {
+        grid-column: auto;
+    }
+
+    .stage-si-card-wide {
+        flex-direction: column;
+    }
+
+    .stage-document-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+
+    .stage-document-button {
+        white-space: normal;
+    }
+
+    .stage-bts-card {
+        flex-direction: column;
+    }
+
+    .stage-company-visual {
+        min-height: 280px;
+    }
+
+    .stage-review-main {
+        padding: 25px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stage-hero-video {
+        display: none;
+    }
+}

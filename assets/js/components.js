@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                 if (characterText) {
                     characterText.textContent =
-                        "Toi et moi, on va y arriver !";
+                        "Miaou ! Un petit coup de patte magique ? ✨";
                 }
             }
 
