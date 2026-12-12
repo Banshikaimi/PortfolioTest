@@ -1,0 +1,597 @@
+
+/* =====================================
+   RESET GÉNÉRAL
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: #120D1C;
+    color: #F5EFFA;
+}
+
+main {
+    overflow: hidden;
+}
+
+.projets-container {
+    width: min(1100px, 90%);
+    margin: 0 auto;
+}
+
+
+/* =====================================
+   HERO
+===================================== */
+
+.projets-hero {
+    position: relative;
+    min-height: 650px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 100px 8%;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 30%,
+            rgba(135, 61, 181, 0.35),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 80% 70%,
+            rgba(237, 75, 155, 0.18),
+            transparent 40%
+        ),
+        linear-gradient(135deg, #120D1C, #281936 55%, #120D1C);
+
+    color: #F5EFFA;
+    text-align: center;
+}
+
+.projets-hero::before,
+.projets-hero::after {
+    content: "";
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border: 1px solid rgba(215, 138, 255, 0.12);
+    border-radius: 50%;
+}
+
+.projets-hero::before {
+    top: -150px;
+    left: -100px;
+}
+
+.projets-hero::after {
+    right: -100px;
+    bottom: -180px;
+}
+
+.projets-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            rgba(18, 13, 28, 0.2),
+            rgba(18, 13, 28, 0.45)
+        );
+}
+
+.projets-hero-content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.projets-hero-tag {
+    display: inline-block;
+    margin-bottom: 22px;
+
+    color: #E19AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.projets-hero h1 {
+    margin: 0 0 25px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(45px, 7vw, 78px);
+    font-weight: 800;
+    line-height: 1.1;
+
+    text-shadow: 0 0 30px rgba(215, 138, 255, 0.35);
+}
+
+.projets-hero-content p {
+    max-width: 720px;
+    margin: 0 auto 30px;
+
+    color: #D8CCDF;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.projets-hero-infos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-bottom: 35px;
+
+    color: #E1D6E8;
+    font-size: 14px;
+}
+
+.projets-separator {
+    color: #ED4B9B;
+}
+
+.projets-hero-button,
+.projets-final-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px 28px;
+
+    border: 1px solid #D78AFF;
+    border-radius: 5px;
+
+    background: linear-gradient(135deg, #873DB5, #59217D);
+
+    color: #FFFFFF;
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.projets-hero-button:hover,
+.projets-final-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(215, 138, 255, 0.3);
+}
+
+
+/* =====================================
+   SECTIONS
+===================================== */
+
+.projets-section {
+    padding: 100px 0;
+    background: #120D1C;
+    color: #F5EFFA;
+}
+
+.projets-section-alt {
+    background: #1D1429;
+}
+
+.projets-eyebrow {
+    display: inline-block;
+    margin-bottom: 15px;
+
+    color: #D78AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+
+/* =====================================
+   INTRODUCTION
+===================================== */
+
+.projets-intro {
+    max-width: 850px;
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+.projets-intro h2,
+.projets-section-heading h2,
+.projets-final-content h2 {
+    margin: 0 0 22px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 700;
+}
+
+.projets-intro p,
+.projets-section-heading p,
+.projets-final-content p {
+    color: #C9BDCF;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.projets-intro p + p {
+    margin-top: 15px;
+}
+
+.projets-intro-decoration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 45px;
+
+    color: #A044C2;
+}
+
+.projets-decoration-symbol {
+    font-size: 30px;
+}
+
+.projets-decoration-text {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+
+/* =====================================
+   TITRES DE SECTIONS
+===================================== */
+
+.projets-section-heading {
+    max-width: 760px;
+    margin: 0 auto 55px;
+
+    text-align: center;
+}
+
+
+/* =====================================
+   DOMAINES D'EXPLORATION
+===================================== */
+
+.projets-domaines-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.projets-domaine-card {
+    position: relative;
+
+    padding: 35px 28px;
+
+    border: 1px solid rgba(215, 138, 255, 0.17);
+    border-radius: 12px;
+
+    background: #281936;
+
+    transition: 0.3s ease;
+}
+
+.projets-domaine-card:hover {
+    transform: translateY(-7px);
+
+    border-color: #D78AFF;
+
+    box-shadow:
+        0 12px 30px rgba(135, 61, 181, 0.18);
+}
+
+.projets-domaine-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    margin-bottom: 25px;
+
+    border-radius: 12px;
+
+    background: rgba(135, 61, 181, 0.2);
+
+    color: #D78AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.projets-domaine-number {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+
+    color: rgba(215, 138, 255, 0.35);
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.projets-domaine-card h3 {
+    margin: 0 0 15px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 21px;
+}
+
+.projets-domaine-card p {
+    min-height: 110px;
+    margin: 0 0 25px;
+
+    color: #C9BDCF;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.projets-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.projets-tags span {
+    padding: 7px 11px;
+
+    border: 1px solid rgba(215, 138, 255, 0.2);
+    border-radius: 4px;
+
+    background: rgba(135, 61, 181, 0.12);
+
+    color: #E19AFF;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   PROJETS À VENIR
+===================================== */
+
+.projets-coming-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.projets-coming-card {
+    overflow: hidden;
+
+    border: 1px solid rgba(215, 138, 255, 0.18);
+    border-radius: 12px;
+
+    background: #281936;
+
+    transition: 0.3s ease;
+}
+
+.projets-coming-card:hover {
+    transform: translateY(-6px);
+
+    border-color: #D78AFF;
+
+    box-shadow: 0 12px 30px rgba(135, 61, 181, 0.15);
+}
+
+.projets-coming-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 180px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(215, 138, 255, 0.25),
+            transparent 65%
+        ),
+        linear-gradient(135deg, #351D49, #1D1429);
+}
+
+.projets-visual-network {
+    background:
+        radial-gradient(
+            circle,
+            rgba(85, 200, 232, 0.2),
+            transparent 65%
+        ),
+        linear-gradient(135deg, #242044, #1D1429);
+}
+
+.projets-visual-security {
+    background:
+        radial-gradient(
+            circle,
+            rgba(237, 75, 155, 0.2),
+            transparent 65%
+        ),
+        linear-gradient(135deg, #401D3A, #1D1429);
+}
+
+.projets-coming-visual span {
+    color: #D78AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 65px;
+    font-weight: 700;
+
+    text-shadow: 0 0 25px rgba(215, 138, 255, 0.5);
+}
+
+.projets-visual-network span {
+    color: #55C8E8;
+}
+
+.projets-visual-security span {
+    color: #ED4B9B;
+}
+
+.projets-coming-content {
+    padding: 28px;
+}
+
+.projets-coming-category {
+    display: block;
+    margin-bottom: 12px;
+
+    color: #D78AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.projets-coming-content h3 {
+    margin: 0 0 12px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 20px;
+}
+
+.projets-coming-content p {
+    min-height: 95px;
+    margin: 0 0 22px;
+
+    color: #C9BDCF;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.projets-coming-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 8px 13px;
+
+    border: 1px solid rgba(215, 138, 255, 0.2);
+    border-radius: 20px;
+
+    color: #E19AFF;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.projets-coming-status span {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: #ED4B9B;
+
+    box-shadow: 0 0 8px #ED4B9B;
+}
+
+
+/* =====================================
+   CONCLUSION
+===================================== */
+
+.projets-final {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(135, 61, 181, 0.2),
+            transparent 70%
+        ),
+        #120D1C;
+}
+
+.projets-final-content {
+    max-width: 750px;
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+.projets-final-content h2 {
+    font-size: clamp(35px, 5vw, 52px);
+}
+
+.projets-final-button {
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media screen and (max-width: 900px) {
+
+    .projets-domaines-grid,
+    .projets-coming-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media screen and (max-width: 650px) {
+
+    .projets-hero {
+        min-height: 600px;
+        padding: 80px 20px;
+    }
+
+    .projets-hero h1 {
+        font-size: 43px;
+    }
+
+    .projets-hero-content p {
+        font-size: 15px;
+    }
+
+    .projets-hero-infos {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .projets-section {
+        padding: 70px 0;
+    }
+
+    .projets-domaines-grid,
+    .projets-coming-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .projets-domaine-card p,
+    .projets-coming-content p {
+        min-height: auto;
+    }
+
+}
