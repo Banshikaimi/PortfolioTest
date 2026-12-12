@@ -1,9 +1,15 @@
 
 document.addEventListener("DOMContentLoaded", async () => {
 
-    // Déterminer si la page se trouve dans le dossier "pages"
-    const isSubPage = window.location.pathname.includes("/pages/");
-    const path = isSubPage ? "../" : "";
+    // =====================================
+    // CONFIGURATION DES CHEMINS
+    // =====================================
+
+    // Récupérer le chemin de base défini dans index.html
+    const script = document.querySelector('script[data-base]');
+    const basePath = script
+        ? script.dataset.base
+        : (window.location.pathname.includes("/pages/") ? "../" : "./");
 
     // Détecter la page compétences
     const isCompetencesPage =
@@ -19,22 +25,23 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (headerContainer) {
         try {
-            const response = await fetch(path + "components/header.html");
+            const response = await fetch(
+                basePath + "components/header.html"
+            );
 
             if (!response.ok) {
-                throw new Error("Impossible de charger le header");
+                throw new Error(`Erreur HTTP ${response.status}`);
             }
 
             headerContainer.innerHTML = await response.text();
 
-            // Corriger automatiquement les liens du header
+            // Corriger les liens de navigation
             const navigationLinks =
                 headerContainer.querySelectorAll("[data-route]");
 
             navigationLinks.forEach(link => {
                 const route = link.dataset.route;
-
-                link.href = path + route;
+                link.href = basePath + route;
             });
 
         } catch (error) {
@@ -49,41 +56,44 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (footerContainer) {
         try {
-            const response = await fetch(path + "components/footer.html");
+            const response = await fetch(
+                basePath + "components/footer.html"
+            );
 
             if (!response.ok) {
-                throw new Error("Impossible de charger le footer");
+                throw new Error(`Erreur HTTP ${response.status}`);
             }
 
             footerContainer.innerHTML = await response.text();
 
-            // Personnalisation du footer sur la page compétences
+            // Personnalisation sur la page compétences
             if (isCompetencesPage) {
 
-                const pikachu = document.getElementById("footer-pikachu");
-                const yuumi = document.getElementById("footer-yuumi");
+                const pikachu =
+                    document.getElementById("footer-pikachu");
+
+                const yuumi =
+                    document.getElementById("footer-yuumi");
+
                 const characterText =
                     document.getElementById("footer-character-text");
 
                 const yuumiImage =
                     document.querySelector(".yuumi-image");
 
-                // Masquer Pikachu
                 if (pikachu) {
                     pikachu.hidden = true;
                 }
 
-                // Afficher Yuumi
                 if (yuumi) {
                     yuumi.hidden = false;
                 }
 
-                // Charger l'image de Yuumi
                 if (yuumiImage) {
-                    yuumiImage.src = path + "assets/images/yuumi.png";
+                    yuumiImage.src =
+                        basePath + "assets/images/yuumi.png";
                 }
 
-                // Modifier le texte
                 if (characterText) {
                     characterText.textContent =
                         "Toi et moi, on va y arriver !";
