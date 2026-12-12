@@ -1,0 +1,530 @@
+/* =====================================
+   RESET GÉNÉRAL
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: #120D1C;
+    color: #F5EFFA;
+}
+
+/* =====================================
+   STYLE GÉNÉRAL
+===================================== */
+
+.stage2-container {
+    width: min(1100px, 90%);
+    margin: 0 auto;
+}
+
+.stage2-section {
+    padding: 100px 0;
+    background: #120D1C;
+    color: #F5EFFA;
+}
+
+.stage2-section-alt {
+    background: #1D1429;
+}
+
+.stage2-section-heading {
+    max-width: 760px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.stage2-eyebrow {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #D78AFF;
+    font-family: 'Oxanium', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.stage2-section-heading h2,
+.stage2-future-content h2 {
+    margin: 0 0 20px;
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 700;
+}
+
+.stage2-section-heading p,
+.stage2-future-content p {
+    color: #C9BDCF;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   HERO
+===================================== */
+
+.stage2-hero {
+    position: relative;
+    min-height: 650px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 100px 8%;
+
+    background-image:
+        url("../images/hero-background-stage2.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: #F5EFFA;
+    text-align: center;
+}
+
+.stage2-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            rgba(18, 13, 28, 0.72),
+            rgba(18, 13, 28, 0.88)
+        );
+}
+
+.stage2-hero-content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+.stage2-hero-tag {
+    display: inline-block;
+    margin-bottom: 22px;
+
+    color: #E19AFF;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.stage2-hero h1 {
+    margin: 0 0 25px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.1;
+
+    text-shadow: 0 0 25px rgba(215, 138, 255, 0.3);
+}
+
+.stage2-hero-content p {
+    max-width: 700px;
+    margin: 0 auto 30px;
+
+    color: #E1D6E8;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.stage2-hero-infos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-bottom: 35px;
+
+    color: #E1D6E8;
+    font-size: 14px;
+}
+
+.stage2-separator {
+    color: #ED4B9B;
+}
+
+.stage2-hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px 28px;
+
+    border: 1px solid #D78AFF;
+    border-radius: 5px;
+
+    background: linear-gradient(135deg, #873DB5, #59217D);
+
+    color: #FFFFFF;
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.stage2-hero-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(215, 138, 255, 0.3);
+}
+
+
+/* =====================================
+   RECHERCHE DE STAGE
+===================================== */
+
+.stage2-search-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+
+    border: 1px solid rgba(215, 138, 255, 0.2);
+    border-radius: 12px;
+
+    background: #281936;
+}
+
+.stage2-search-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 60px;
+    height: 60px;
+
+    border-radius: 12px;
+    background: rgba(135, 61, 181, 0.2);
+
+    color: #D78AFF;
+    font-size: 35px;
+}
+
+.stage2-search-card h3 {
+    margin: 0 0 12px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 23px;
+}
+
+.stage2-search-card p {
+    margin: 0;
+
+    color: #C9BDCF;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   OBJECTIFS
+===================================== */
+
+.stage2-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.stage2-card {
+    position: relative;
+    padding: 35px 28px;
+
+    border: 1px solid rgba(215, 138, 255, 0.17);
+    border-radius: 12px;
+
+    background: #281936;
+
+    transition: 0.3s ease;
+}
+
+.stage2-card:hover {
+    transform: translateY(-7px);
+    border-color: #D78AFF;
+    box-shadow: 0 12px 30px rgba(135, 61, 181, 0.18);
+}
+
+.stage2-card-number {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+
+    color: rgba(215, 138, 255, 0.35);
+    font-family: 'Oxanium', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.stage2-card-icon {
+    margin-bottom: 20px;
+
+    color: #D78AFF;
+    font-size: 35px;
+}
+
+.stage2-card h3 {
+    margin: 0 0 15px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 21px;
+}
+
+.stage2-card p {
+    margin: 0;
+
+    color: #C9BDCF;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   MISSIONS ENVISAGÉES
+===================================== */
+
+.stage2-missions {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.stage2-mission {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+
+    padding: 28px 0;
+
+    border-bottom: 1px solid rgba(215, 138, 255, 0.18);
+}
+
+.stage2-mission-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+    background: rgba(135, 61, 181, 0.2);
+
+    color: #D78AFF;
+    font-family: 'Oxanium', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.stage2-mission h3 {
+    margin: 0 0 10px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 21px;
+}
+
+.stage2-mission p {
+    margin: 0 0 12px;
+
+    color: #C9BDCF;
+    line-height: 1.7;
+}
+
+.stage2-mission span {
+    color: #E19AFF;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   COMPÉTENCES
+===================================== */
+
+.stage2-skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.stage2-skill {
+    padding: 35px;
+
+    border: 1px solid rgba(215, 138, 255, 0.18);
+    border-radius: 12px;
+
+    background: #281936;
+}
+
+.stage2-skill-icon {
+    display: block;
+    margin-bottom: 15px;
+
+    color: #D78AFF;
+    font-size: 32px;
+}
+
+.stage2-skill h3 {
+    margin: 0 0 20px;
+
+    font-family: 'Oxanium', sans-serif;
+    font-size: 23px;
+}
+
+.stage2-skill ul {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.stage2-skill li {
+    position: relative;
+    padding-left: 22px;
+
+    color: #C9BDCF;
+    line-height: 1.5;
+}
+
+.stage2-skill li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+
+    color: #ED4B9B;
+}
+
+
+/* =====================================
+   BILAN À VENIR
+===================================== */
+
+.stage2-future {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(135, 61, 181, 0.18),
+            transparent 70%
+        ),
+        #120D1C;
+}
+
+.stage2-future-content {
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.stage2-future-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 20px;
+    padding: 13px 22px;
+
+    border: 1px solid rgba(215, 138, 255, 0.25);
+    border-radius: 30px;
+
+    background: #281936;
+
+    color: #E19AFF;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stage2-status-dot {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+    background: #ED4B9B;
+
+    box-shadow: 0 0 12px #ED4B9B;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media screen and (max-width: 900px) {
+
+    .stage2-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media screen and (max-width: 650px) {
+
+    .stage2-hero {
+        min-height: 600px;
+        padding: 80px 20px;
+    }
+
+    .stage2-hero h1 {
+        font-size: 42px;
+    }
+
+    .stage2-hero-content p {
+        font-size: 15px;
+    }
+
+    .stage2-hero-infos {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .stage2-section {
+        padding: 70px 0;
+    }
+
+    .stage2-grid,
+    .stage2-skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stage2-search-card {
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    .stage2-mission {
+        gap: 15px;
+    }
+
+    .stage2-mission-number {
+        min-width: 42px;
+        height: 42px;
+        font-size: 15px;
+    }
+
+}
