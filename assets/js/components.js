@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", async () => {
 
     // =====================================
@@ -11,20 +10,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         ? script.dataset.base
         : (window.location.pathname.includes("/pages/") ? "../" : "./");
 
-    // Récupérer le nom de la page actuelle
     const currentPage = window.location.pathname
         .split("/")
         .filter(Boolean)
         .pop()
         ?.toLowerCase() || "index.html";
 
-    // Pages sur lesquelles Yuumi doit apparaître
-const isYuumiPage = [
-    "competences.html",
-    "experiences.html",
-    "stagepremiere.html",
-    "veille.html"
-].includes(currentPage);
+    const isYuumiPage = [
+        "competences.html",
+        "experiences.html",
+        "stagepremiere.html",
+        "veille.html"
+    ].includes(currentPage);
 
     const headerContainer = document.getElementById("header");
     const footerContainer = document.getElementById("footer");
@@ -36,15 +33,23 @@ const isYuumiPage = [
 
     if (headerContainer) {
         try {
-            const response = await fetch(
-                basePath + "components/header.html"
-            );
+            const headerUrl = basePath + "components/header.html";
+
+            console.log("Chargement du header :", headerUrl);
+
+            const response = await fetch(headerUrl);
 
             if (!response.ok) {
                 throw new Error(`Erreur HTTP ${response.status}`);
             }
 
-            headerContainer.innerHTML = await response.text();
+            const html = await response.text();
+
+            if (!html.trim()) {
+                throw new Error("Le fichier header.html est vide.");
+            }
+
+            headerContainer.innerHTML = html;
 
             // Corriger les liens de navigation
             const navigationLinks =
@@ -53,6 +58,8 @@ const isYuumiPage = [
             navigationLinks.forEach(link => {
                 link.href = basePath + link.dataset.route;
             });
+
+            console.log("Header chargé correctement.");
 
         } catch (error) {
             console.error("Erreur lors du chargement du header :", error);
@@ -66,15 +73,20 @@ const isYuumiPage = [
 
     if (footerContainer) {
         try {
-            const response = await fetch(
-                basePath + "components/footer.html"
-            );
+            const footerUrl = basePath + "components/footer.html";
+
+            const response = await fetch(footerUrl);
 
             if (!response.ok) {
                 throw new Error(`Erreur HTTP ${response.status}`);
             }
 
             footerContainer.innerHTML = await response.text();
+
+            // Corriger les liens du footer
+            footerContainer.querySelectorAll("[data-route]").forEach(link => {
+                link.href = basePath + link.dataset.route;
+            });
 
             // =====================================
             // AFFICHER YUUMI SUR CERTAINES PAGES

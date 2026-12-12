@@ -1,0 +1,388 @@
+
+/* =====================================================
+   PALETTES D'ACCESSIBILITÉ - PORTFOLIO
+   Les couleurs du thème sont centralisées ici.
+===================================================== */
+
+:root {
+    color-scheme: dark;
+
+    --page-bg: #120D1C;
+    --surface-bg: #1D1429;
+    --surface-deep: #21132D;
+    --card-bg: #281936;
+    --surface-raised: #352044;
+
+    --accent: #873DB5;
+    --accent-deep: #59217D;
+    --accent-mid: #A044C2;
+    --accent-light: #D78AFF;
+    --accent-bright: #E19AFF;
+    --accent-rose: #ED4B9B;
+    --accent-rose-dark: #87345F;
+    --accent-cool: #55C8E8;
+
+    --text-main: #F5EFFA;
+    --text-soft: #D8CDDF;
+    --text-muted: #C9BDCF;
+
+    --chrome-bg: #171323;
+
+    --accent-rgb: 135, 61, 181;
+    --accent-deep-rgb: 89, 33, 125;
+    --accent-mid-rgb: 160, 68, 194;
+    --accent-light-rgb: 215, 138, 255;
+    --accent-bright-rgb: 225, 154, 255;
+    --accent-rose-rgb: 237, 75, 155;
+    --accent-cool-rgb: 85, 200, 232;
+    --page-bg-rgb: 18, 13, 28;
+    --surface-bg-rgb: 29, 20, 41;
+}
+
+/* =====================================================
+   PROTANOPIE : BLEU, CYAN ET DORÉ
+===================================================== */
+
+:root[data-color-mode="protanopie"] {
+    --page-bg: #101923;
+    --surface-bg: #182A3A;
+    --surface-deep: #142333;
+    --card-bg: #243D52;
+    --surface-raised: #31536B;
+
+    --accent: #2878A5;
+    --accent-deep: #1E587C;
+    --accent-mid: #397FAD;
+    --accent-light: #55B8D5;
+    --accent-bright: #78D1E5;
+    --accent-rose: #E2B84A;
+    --accent-rose-dark: #A77D25;
+    --accent-cool: #A7D8E8;
+
+    --text-main: #F4F1E8;
+    --text-soft: #DCE7EC;
+    --text-muted: #C8D5DD;
+
+    --chrome-bg: #101923;
+
+    --accent-rgb: 40, 120, 165;
+    --accent-deep-rgb: 30, 88, 124;
+    --accent-mid-rgb: 57, 127, 173;
+    --accent-light-rgb: 85, 184, 213;
+    --accent-bright-rgb: 120, 209, 229;
+    --accent-rose-rgb: 226, 184, 74;
+    --accent-cool-rgb: 167, 216, 232;
+    --page-bg-rgb: 16, 25, 35;
+    --surface-bg-rgb: 24, 42, 58;
+}
+
+/* =====================================================
+   DEUTÉRANOPIE : INDIGO, LAVANDE ET DORÉ
+===================================================== */
+
+:root[data-color-mode="deuteranopie"] {
+    --page-bg: #151522;
+    --surface-bg: #202039;
+    --surface-deep: #1B1B32;
+    --card-bg: #30304D;
+    --surface-raised: #414165;
+
+    --accent: #5868B8;
+    --accent-deep: #3B477E;
+    --accent-mid: #6979C9;
+    --accent-light: #8A9AE8;
+    --accent-bright: #B4BEFF;
+    --accent-rose: #E4B84F;
+    --accent-rose-dark: #A78332;
+    --accent-cool: #A7B7E8;
+
+    --text-main: #F4F0F7;
+    --text-soft: #E0E0EF;
+    --text-muted: #C9C9DF;
+
+    --chrome-bg: #151522;
+
+    --accent-rgb: 88, 104, 184;
+    --accent-deep-rgb: 59, 71, 126;
+    --accent-mid-rgb: 105, 121, 201;
+    --accent-light-rgb: 138, 154, 232;
+    --accent-bright-rgb: 180, 190, 255;
+    --accent-rose-rgb: 228, 184, 79;
+    --accent-cool-rgb: 167, 183, 232;
+    --page-bg-rgb: 21, 21, 34;
+    --surface-bg-rgb: 32, 32, 57;
+}
+
+/* =====================================================
+   TRITANOPIE : BORDEAUX, ROSE ET VERT D'EAU
+===================================================== */
+
+:root[data-color-mode="tritanopie"] {
+    --page-bg: #1B1420;
+    --surface-bg: #2A1C2D;
+    --surface-deep: #241827;
+    --card-bg: #3A263D;
+    --surface-raised: #50334F;
+
+    --accent: #A34D72;
+    --accent-deep: #71364F;
+    --accent-mid: #B45B7F;
+    --accent-light: #D77B91;
+    --accent-bright: #F0A5B6;
+    --accent-rose: #55A58B;
+    --accent-rose-dark: #34745F;
+    --accent-cool: #A8D5B8;
+
+    --text-main: #F5EDF0;
+    --text-soft: #E9DDE3;
+    --text-muted: #D0BEC8;
+
+    --chrome-bg: #1B1420;
+
+    --accent-rgb: 163, 77, 114;
+    --accent-deep-rgb: 113, 54, 79;
+    --accent-mid-rgb: 180, 91, 127;
+    --accent-light-rgb: 215, 123, 145;
+    --accent-bright-rgb: 240, 165, 182;
+    --accent-rose-rgb: 85, 165, 139;
+    --accent-cool-rgb: 168, 213, 184;
+    --page-bg-rgb: 27, 20, 32;
+    --surface-bg-rgb: 42, 28, 45;
+}
+
+/* =====================================================
+   BOUTON ACCESSIBILITÉ - HEADER
+===================================================== */
+
+.accessibility-widget {
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%);
+    z-index: 120;
+
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.accessibility-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 40px;
+    padding: 8px 14px;
+
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+
+    background: var(--card-bg);
+    color: var(--text-main);
+
+    font: 600 12px 'Space Grotesk', sans-serif;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 14px rgba(0, 0, 0, .22);
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+.accessibility-toggle:hover {
+    background: var(--surface-raised);
+    border-color: var(--accent-light);
+}
+
+.accessibility-toggle:focus-visible {
+    outline: 3px solid var(--accent-bright);
+    outline-offset: 3px;
+}
+
+.accessibility-toggle-icon {
+    font-size: 17px;
+    line-height: 1;
+}
+
+/* =====================================================
+   PANNEAU DES PALETTES
+===================================================== */
+
+.accessibility-panel {
+    position: absolute;
+    top: calc(100% + 9px);
+    right: 0;
+
+    width: min(290px, calc(100vw - 24px));
+
+    padding: 15px;
+
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+
+    background: var(--card-bg);
+    color: var(--text-main);
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .4);
+}
+
+.accessibility-panel[hidden] {
+    display: none !important;
+}
+
+.accessibility-panel-title {
+    margin: 0 0 4px;
+
+    font: 700 16px 'Oxanium', sans-serif;
+
+    color: var(--text-main);
+}
+
+.accessibility-panel-description {
+    margin: 0 0 12px;
+
+    color: var(--text-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   OPTIONS DE PALETTES
+===================================================== */
+
+.accessibility-options {
+    display: grid;
+    gap: 7px;
+}
+
+.accessibility-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 9px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    background: var(--surface-bg);
+    color: var(--text-main);
+
+    text-align: left;
+    font: 600 13px 'Space Grotesk', sans-serif;
+
+    cursor: pointer;
+
+    transition:
+        border-color .2s ease,
+        background .2s ease;
+}
+
+.accessibility-option:hover {
+    border-color: var(--accent-light);
+}
+
+.accessibility-option[aria-pressed="true"] {
+    border-color: var(--accent-bright);
+    background: var(--surface-raised);
+}
+
+.accessibility-option:focus-visible {
+    outline: 3px solid var(--accent-bright);
+    outline-offset: 3px;
+}
+
+/* Texte des options */
+
+.accessibility-option-label {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.accessibility-option small {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/* Aperçu des couleurs */
+
+.accessibility-swatches {
+    display: flex;
+    gap: 3px;
+}
+
+.accessibility-swatches span {
+    width: 11px;
+    height: 22px;
+
+    border-radius: 3px;
+
+    border: 1px solid rgba(255, 255, 255, .16);
+}
+
+/* Coche de sélection */
+
+.accessibility-check {
+    width: 16px;
+
+    color: var(--accent-bright);
+
+    font-weight: 800;
+    text-align: center;
+}
+
+/* =====================================================
+   VERSION MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .accessibility-widget {
+        position: absolute;
+
+        top: 12px;
+        right: 76px;
+
+        transform: none;
+    }
+
+    .accessibility-toggle {
+        width: 42px;
+        height: 42px;
+        min-height: 42px;
+
+        padding: 0;
+
+        border-radius: 50%;
+
+        font-size: 0;
+    }
+
+    .accessibility-toggle-icon {
+        font-size: 20px;
+    }
+
+    .accessibility-panel {
+        top: 50px;
+        right: 0;
+    }
+}
+
+/* =====================================================
+   ACCESSIBILITÉ : RÉDUCTION DES ANIMATIONS
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .accessibility-toggle,
+    .accessibility-option {
+        transition: none;
+    }
+}

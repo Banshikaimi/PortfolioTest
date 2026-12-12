@@ -26,6 +26,21 @@
     <script src="assets/js/components.js" data-base="./" defer></script>
 
     
+    <link rel="stylesheet" href="assets/css/accessibility.css">
+
+
+    <!-- Appliquer la palette mémorisée avant l'affichage du site -->
+    <script>
+        try {
+            const savedColorMode = localStorage.getItem("portfolio-color-mode");
+            if (["normal", "protanopie", "deuteranopie", "tritanopie"].includes(savedColorMode)) {
+                document.documentElement.dataset.colorMode = savedColorMode;
+            }
+        } catch (error) {
+            // Le thème normal reste utilisé si le stockage est indisponible.
+        }
+    </script>
+
 </head>
 
 <body>
@@ -293,6 +308,10 @@
 
     <!-- FOOTER COMMUN -->
     <div id="footer"></div>
+
+    <script src="assets/js/components.js" data-base="./" defer></script>
+
+<script src="assets/js/accessibility.js" defer></script>
 
 </body>
 </html>

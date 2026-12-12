@@ -1,6 +1,77 @@
 <!-- Header commun : Pokéballs ordinateur et Master Ball mobile -->
 <header>
 
+    <!-- MENU D'ACCESSIBILITÉ : PALETTES DE COULEURS -->
+    <div class="accessibility-widget">
+        <button
+            class="accessibility-toggle"
+            id="accessibilityToggle"
+            type="button"
+            aria-label="Choisir une palette de couleurs"
+            aria-expanded="false"
+            aria-controls="accessibilityPanel"
+        >
+            <span class="accessibility-toggle-icon" aria-hidden="true">◐</span>
+            <span>Accessibilité</span>
+        </button>
+
+        <div class="accessibility-panel" id="accessibilityPanel" hidden>
+            <h2 class="accessibility-panel-title">Adapter les couleurs</h2>
+            <p class="accessibility-panel-description">
+                Choisis une palette adaptée à ta perception des couleurs.
+                Ton choix sera conservé sur les autres pages.
+            </p>
+
+            <div class="accessibility-options" role="group" aria-label="Palettes de couleurs">
+                <button class="accessibility-option" type="button" data-color-choice="normal" aria-pressed="true">
+                    <span class="accessibility-option-label">
+                        <span>Normal</span>
+                        <small>Thème K/DA original</small>
+                    </span>
+                    <span class="accessibility-swatches" aria-hidden="true">
+                        <span style="background:#120D1C"></span><span style="background:#873DB5"></span><span style="background:#ED4B9B"></span><span style="background:#55C8E8"></span>
+                    </span>
+                    <span class="accessibility-check" aria-hidden="true">✓</span>
+                </button>
+
+                <button class="accessibility-option" type="button" data-color-choice="protanopie" aria-pressed="false">
+                    <span class="accessibility-option-label">
+                        <span>Protanopie</span>
+                        <small>Bleu, cyan et doré</small>
+                    </span>
+                    <span class="accessibility-swatches" aria-hidden="true">
+                        <span style="background:#101923"></span><span style="background:#2878A5"></span><span style="background:#55B8D5"></span><span style="background:#E2B84A"></span>
+                    </span>
+                    <span class="accessibility-check" aria-hidden="true"></span>
+                </button>
+
+                <button class="accessibility-option" type="button" data-color-choice="deuteranopie" aria-pressed="false">
+                    <span class="accessibility-option-label">
+                        <span>Deutéranopie</span>
+                        <small>Indigo, lavande et doré</small>
+                    </span>
+                    <span class="accessibility-swatches" aria-hidden="true">
+                        <span style="background:#151522"></span><span style="background:#5868B8"></span><span style="background:#8A9AE8"></span><span style="background:#E4B84F"></span>
+                    </span>
+                    <span class="accessibility-check" aria-hidden="true"></span>
+                </button>
+
+                <button class="accessibility-option" type="button" data-color-choice="tritanopie" aria-pressed="false">
+                    <span class="accessibility-option-label">
+                        <span>Tritanopie</span>
+                        <small>Bordeaux, rose et vert d'eau</small>
+                    </span>
+                    <span class="accessibility-swatches" aria-hidden="true">
+                        <span style="background:#1B1420"></span><span style="background:#A34D72"></span><span style="background:#D77B91"></span><span style="background:#55A58B"></span>
+                    </span>
+                    <span class="accessibility-check" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+
     <!-- NAVIGATION ORDINATEUR -->
 
     <nav class="navigation" aria-label="Navigation principale">

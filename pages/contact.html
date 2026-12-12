@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 
+
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,16 +13,35 @@
     <!-- Polices -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Feuilles de style -->
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <!-- CSS commun -->
     <link rel="stylesheet" href="../assets/css/header.css">
     <link rel="stylesheet" href="../assets/css/footer.css">
+    <link rel="stylesheet" href="../assets/css/accessibility.css">
+
+    <!-- CSS de la page -->
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/contact.css">
+
+    <!-- Palette mémorisée -->
+    <script>
+        try {
+            const mode = localStorage.getItem("portfolio-color-mode");
+            if (["normal", "protanopie", "deuteranopie", "tritanopie"].includes(mode)) {
+                document.documentElement.dataset.colorMode = mode;
+            }
+        } catch (error) {}
+    </script>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/components.js" data-base="../" defer></script>
+    <script src="../assets/js/accessibility.js" defer></script>
+    <script src="../assets/js/contact.js" defer></script>
 </head>
+
+
+
 
 <body>
 

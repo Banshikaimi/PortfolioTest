@@ -13,14 +13,20 @@
 header {
     width: 100%;
     height: 125px;
-    background: #171323;
-    border-bottom: 1px solid rgba(135, 61, 181, 0.25);
+    background: var(--chrome-bg);
+    border-bottom: 1px solid rgba(var(--accent-rgb), 0.25);
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     position: relative;
     z-index: 100;
     transition: min-height .5s ease;
+
+    /* Espace réservé autour de la navigation */
+    padding-left: 180px;
+    padding-right: 180px;
 }
 
 /* =====================================
@@ -31,7 +37,7 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(35px, 7vw, 90px);
+    gap: clamp(20px, 4vw, 65px);
 }
 
 .nav-item {
@@ -210,7 +216,6 @@ header {
 .mb-top {
     position: absolute;
     inset: 0;
-
     background: black;
 
     clip-path: polygon(
@@ -233,7 +238,6 @@ header {
 .mb-purple {
     position: absolute;
     inset: 5px;
-
     background: #8500cf;
 
     clip-path: polygon(
@@ -253,7 +257,6 @@ header {
 .mb-pink {
     position: absolute;
     inset: 0;
-
     background: #f000d0;
 
     clip-path: polygon(
@@ -275,7 +278,6 @@ header {
 .mb-shadow {
     position: absolute;
     inset: 0;
-
     background: #58008c;
 
     clip-path: polygon(
@@ -291,7 +293,6 @@ header {
 .mb-bottom {
     position: absolute;
     inset: 0;
-
     background: black;
 
     clip-path: polygon(
@@ -340,7 +341,6 @@ header {
 .mb-eyes {
     position: absolute;
     inset: 0;
-
     background: white;
 
     clip-path: polygon(
@@ -409,7 +409,6 @@ header {
 
 .mb-links {
     position: absolute;
-
     top: 0;
     left: 50%;
 
@@ -480,13 +479,9 @@ header {
         min-height: 265px;
     }
 
-    /* Cacher les 5 Pokéballs */
-
     .navigation {
         display: none;
     }
-
-    /* Afficher la Master Ball */
 
     .mobile-menu {
         display: block;
@@ -505,13 +500,12 @@ header {
     }
 }
 
-
 /* =====================================
    AMÉLIORATION DE LA MASTER BALL MOBILE
-   ===================================== */
+===================================== */
 
-/* La Master Ball est désormais ronde et plus soignée */
 @media (max-width: 700px) {
+
     header {
         position: relative;
         overflow: visible;
@@ -548,11 +542,12 @@ header {
         filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .35));
     }
 
-    /* Coque supérieure : elle reste toujours dans le header */
+    /* Coque supérieure */
+
     .mb-top {
         inset: 0;
         border-radius: 50%;
-        background: #171323;
+        background: var(--chrome-bg);
         clip-path: inset(0 0 44% 0);
         transform: none !important;
         transition: none;
@@ -567,9 +562,11 @@ header {
     }
 
     /* Le M rose caractéristique */
+
     .mb-pink {
         inset: 0;
         background: linear-gradient(135deg, #ff9cf4, #f000c8 55%, #a90091);
+
         clip-path: polygon(
             18% 19%, 39% 19%,
             50% 34%, 61% 19%,
@@ -578,22 +575,21 @@ header {
             50% 51%, 32% 34%,
             32% 44%, 18% 44%
         );
+
         filter: drop-shadow(1px 2px 1px rgba(45, 0, 55, .55));
     }
 
-    .mb-shadow {
-        display: none;
-    }
-
+    .mb-shadow,
     .mb-eyes {
         display: none;
     }
 
-    /* Coque inférieure : elle descend à l'ouverture */
+    /* Coque inférieure */
+
     .mb-bottom {
         inset: 0;
         border-radius: 50%;
-        background: #171323;
+        background: var(--chrome-bg);
         clip-path: inset(44% 0 0 0);
         transform: translateY(0);
         transition: transform .75s cubic-bezier(.2, .75, .25, 1);
@@ -608,12 +604,13 @@ header {
     }
 
     /* Bouton central rond */
+
     .mb-center {
         width: 31%;
         height: 31%;
         top: 34.5%;
         left: 34.5%;
-        border: 5px solid #171323;
+        border: 5px solid var(--chrome-bg);
         border-radius: 50%;
         background: linear-gradient(145deg, #fff, #dfe1e8);
         box-shadow: 0 2px 5px rgba(0, 0, 0, .35);
@@ -630,10 +627,11 @@ header {
         width: 13px;
         height: 2px;
         border-radius: 2px;
-        background: #171323;
+        background: var(--chrome-bg);
     }
 
-    /* Ouverture : le haut ne bouge pas, seul le bas descend */
+    /* Ouverture */
+
     .mobile-menu.open .mb-top {
         transform: none !important;
     }
@@ -648,7 +646,8 @@ header {
         pointer-events: none;
     }
 
-    /* Les liens prennent place entre les deux parties */
+    /* Liens du menu */
+
     .mb-links {
         top: 112px;
         left: 50%;
@@ -660,6 +659,7 @@ header {
         visibility: hidden;
         pointer-events: none;
         z-index: 6;
+
         transition:
             opacity .35s ease .18s,
             transform .45s ease .12s,
@@ -697,7 +697,12 @@ header {
     }
 }
 
+/* =====================================
+   PETITS ÉCRANS
+===================================== */
+
 @media (max-width: 380px) {
+
     .mobile-menu.open .mb-bottom {
         transform: translateY(var(--bottom-drop, 265px));
     }
@@ -709,5 +714,44 @@ header {
     .mb-links a {
         min-width: 145px;
         padding: 8px 18px;
+    }
+}
+
+/* =====================================
+   ACCESSIBILITÉ - ORDINATEUR
+===================================== */
+
+@media (min-width: 701px) {
+
+    .accessibility-widget {
+        position: absolute;
+        top: 50%;
+        right: 25px;
+        transform: translateY(-50%);
+        z-index: 120;
+    }
+
+    .navigation {
+        gap: clamp(20px, 4vw, 65px);
+    }
+}
+
+/* =====================================
+   ACCESSIBILITÉ - MOBILE
+===================================== */
+
+@media (max-width: 700px) {
+
+    header {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .navigation {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: block;
     }
 }
