@@ -1,3 +1,4 @@
+
 /* =====================================
    STYLE GÉNÉRAL
 ===================================== */
@@ -24,7 +25,6 @@ header {
     z-index: 100;
     transition: min-height .5s ease;
 
-    /* Espace réservé autour de la navigation */
     padding-left: 180px;
     padding-right: 180px;
 }
@@ -53,8 +53,6 @@ header {
     position: absolute;
     inset: 0;
 }
-
-/* Contour noir */
 
 .outline {
     position: absolute;
@@ -192,8 +190,6 @@ header {
     height: 100px;
 }
 
-/* Bouton principal */
-
 .master-trigger {
     position: relative;
     width: 100px;
@@ -203,12 +199,14 @@ header {
     padding: 0;
     cursor: pointer;
     display: block;
-    z-index: 5;
+    z-index: 1;
+    overflow: visible;
 }
 
 .masterball {
     position: absolute;
     inset: 0;
+    overflow: visible;
 }
 
 /* Partie supérieure noire */
@@ -252,7 +250,7 @@ header {
     );
 }
 
-/* Grand M rose caractéristique */
+/* Grand M rose */
 
 .mb-pink {
     position: absolute;
@@ -306,7 +304,7 @@ header {
         10% 60%, 0% 60%
     );
 
-    transition: transform .7s ease;
+    transition: transform .75s cubic-bezier(.2, .75, .25, 1);
     z-index: 3;
 }
 
@@ -367,7 +365,7 @@ header {
     transition: opacity .3s;
 }
 
-/* Hamburger dans le bouton */
+/* Hamburger */
 
 .mb-hamburger {
     position: absolute;
@@ -388,23 +386,7 @@ header {
 }
 
 /* =====================================
-   ANIMATION MASTER BALL
-===================================== */
-
-.mobile-menu.open .mb-top {
-    transform: translateY(-70px);
-}
-
-.mobile-menu.open .mb-bottom {
-    transform: translateY(70px);
-}
-
-.mobile-menu.open .mb-center {
-    opacity: 0;
-}
-
-/* =====================================
-   MENU À L'INTÉRIEUR DE LA MASTER BALL
+   MENU MOBILE
 ===================================== */
 
 .mb-links {
@@ -425,24 +407,12 @@ header {
     visibility: hidden;
     pointer-events: none;
 
-    z-index: 4;
+    z-index: 6;
 
     transition:
         opacity .35s ease .2s,
         transform .35s ease .2s;
 }
-
-/* Apparition des liens */
-
-.mobile-menu.open .mb-links {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-
-    transform: translateX(-50%) scale(1);
-}
-
-/* Liens */
 
 .mb-links a {
     color: white;
@@ -463,32 +433,6 @@ header {
 }
 
 /* =====================================
-   RESPONSIVE MOBILE
-===================================== */
-
-@media (max-width: 700px) {
-
-    header {
-        height: auto;
-        min-height: 125px;
-        padding: 12px 0;
-        align-items: flex-start;
-    }
-
-    header:has(.mobile-menu.open) {
-        min-height: 265px;
-    }
-
-    .navigation {
-        display: none;
-    }
-
-    .mobile-menu {
-        display: block;
-    }
-}
-
-/* =====================================
    ACCESSIBILITÉ
 ===================================== */
 
@@ -501,7 +445,7 @@ header {
 }
 
 /* =====================================
-   AMÉLIORATION DE LA MASTER BALL MOBILE
+   VERSION MOBILE
 ===================================== */
 
 @media (max-width: 700px) {
@@ -509,35 +453,43 @@ header {
     header {
         position: relative;
         overflow: visible;
-        min-height: 125px;
         height: auto;
+        min-height: 125px;
         padding: 0;
         align-items: flex-start;
         transition: min-height .65s ease;
     }
 
     header:has(.mobile-menu.open) {
-        min-height: var(--menu-open-height, 405px);
+        min-height: 660px;
+    }
+
+    .navigation {
+        display: none;
     }
 
     .mobile-menu {
+        display: block;
         position: relative;
         width: 110px;
         height: 100px;
         margin: 0 auto;
         z-index: 101;
+        overflow: visible;
     }
 
     .master-trigger {
         width: 100px;
         height: 100px;
         position: relative;
-        z-index: 7;
+        z-index: 1;
+        overflow: visible;
     }
 
     .masterball {
         position: absolute;
         inset: 0;
+        overflow: visible;
         border-radius: 50%;
         filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .35));
     }
@@ -560,8 +512,6 @@ header {
         background: linear-gradient(145deg, #d65bff 0%, #9410d5 48%, #5b078e 100%);
         clip-path: inset(0 0 44% 0);
     }
-
-    /* Le M rose caractéristique */
 
     .mb-pink {
         inset: 0;
@@ -594,6 +544,7 @@ header {
         transform: translateY(0);
         transition: transform .75s cubic-bezier(.2, .75, .25, 1);
         overflow: hidden;
+        z-index: 3;
     }
 
     .mb-bottom-color {
@@ -630,14 +581,14 @@ header {
         background: var(--chrome-bg);
     }
 
-    /* Ouverture */
+    /* Animation de la partie inférieure */
 
     .mobile-menu.open .mb-top {
         transform: none !important;
     }
 
     .mobile-menu.open .mb-bottom {
-        transform: translateY(var(--bottom-drop, 265px));
+        transform: translateY(540px);
     }
 
     .mobile-menu.open .mb-center {
@@ -654,10 +605,13 @@ header {
         width: min(280px, 86vw);
         gap: 9px;
         padding: 8px 0;
+
         transform: translateX(-50%) translateY(-12px);
+
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
+
         z-index: 6;
 
         transition:
@@ -670,6 +624,7 @@ header {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
+
         transform: translateX(-50%) translateY(0);
     }
 
@@ -685,6 +640,7 @@ header {
         font-size: 15px;
         text-align: center;
         text-shadow: none;
+
         transition: transform .2s ease, background .2s ease;
     }
 
@@ -703,12 +659,12 @@ header {
 
 @media (max-width: 380px) {
 
-    .mobile-menu.open .mb-bottom {
-        transform: translateY(var(--bottom-drop, 265px));
+    header:has(.mobile-menu.open) {
+        min-height: 660px;
     }
 
-    header:has(.mobile-menu.open) {
-        min-height: var(--menu-open-height, 405px);
+    .mobile-menu.open .mb-bottom {
+        transform: translateY(540px);
     }
 
     .mb-links a {
@@ -737,30 +693,9 @@ header {
 }
 
 /* =====================================
-   ACCESSIBILITÉ - MOBILE
-===================================== */
-
-@media (max-width: 700px) {
-
-    header {
-        padding-left: 0;
-        padding-right: 0;
-    }
-
-    .navigation {
-        display: none;
-    }
-
-    .mobile-menu {
-        display: block;
-    }
-}
-
-/* =====================================
    ACCESSIBILITÉ CLAVIER
 ===================================== */
 
-/* Liens et boutons accessibles au clavier */
 header a:focus-visible,
 header button:focus-visible {
     outline: 4px solid #FFFF00 !important;
@@ -768,19 +703,16 @@ header button:focus-visible {
     border-radius: 6px;
 }
 
-/* Navigation ordinateur */
 .nav-item:focus-visible {
     outline: 4px solid #FFFF00;
     outline-offset: 8px;
 }
 
-/* Menu mobile */
 .master-trigger:focus-visible {
     outline: 4px solid #FFFF00;
     outline-offset: 8px;
 }
 
-/* Liens du menu mobile */
 .mb-links a:focus-visible {
     outline: 3px solid #FFFF00;
     outline-offset: 3px;
