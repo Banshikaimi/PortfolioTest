@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // CONFIGURATION DES CHEMINS
     // =====================================
 
-    const script = document.querySelector('script[data-base]');
+    const script = document.querySelector("script[data-base]");
 
     const basePath = script
         ? script.dataset.base
@@ -35,7 +35,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (headerContainer) {
         try {
             const headerUrl = basePath + "components/header.html";
-
             const response = await fetch(headerUrl);
 
             if (!response.ok) {
@@ -50,59 +49,92 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             headerContainer.innerHTML = html;
 
-            // Corriger les liens de navigation
+            // Correction des chemins des liens
             headerContainer.querySelectorAll("[data-route]").forEach(link => {
                 link.href = basePath + link.dataset.route;
             });
 
+
             // =====================================
-            // INITIALISATION ACCESSIBLE DU MENU MOBILE
+            // INITIALISATION DE LA MASTER BALL
             // =====================================
 
-            const masterTrigger =
-                headerContainer.querySelector("#masterTrigger");
+            const mobileMenu = headerContainer.querySelector(".mobile-menu");
+            const masterTrigger = headerContainer.querySelector("#masterTrigger");
+            const masterLinks = headerContainer.querySelector("#masterLinks");
 
-            const masterLinks =
-                headerContainer.querySelector("#masterLinks");
+            if (mobileMenu && masterTrigger && masterLinks) {
 
-            if (masterTrigger && masterLinks) {
+                // État initial : menu fermé
+                mobileMenu.classList.remove("open");
 
-                // Le menu est fermé au chargement
-                masterLinks.hidden = true;
+                masterLinks.inert = true;
+                masterLinks.setAttribute("aria-hidden", "true");
 
                 masterTrigger.setAttribute("aria-expanded", "false");
 
+
+                // Fonction de fermeture
+                const closeMobileMenu = (returnFocus = false) => {
+
+                    mobileMenu.classList.remove("open");
+
+                    masterTrigger.setAttribute("aria-expanded", "false");
+
+                    masterLinks.inert = true;
+                    masterLinks.setAttribute("aria-hidden", "true");
+
+                    if (returnFocus) {
+                        masterTrigger.focus();
+                    }
+                };
+
+
+                // Fonction d'ouverture
+                const openMobileMenu = () => {
+
+                    mobileMenu.classList.add("open");
+
+                    masterTrigger.setAttribute("aria-expanded", "true");
+
+                    masterLinks.inert = false;
+                    masterLinks.setAttribute("aria-hidden", "false");
+                };
+
+
+                // Ouverture / fermeture avec le bouton
                 masterTrigger.addEventListener("click", () => {
 
-                    const isOpening =
-                        masterTrigger.getAttribute("aria-expanded") !== "true";
+                    const isOpen = mobileMenu.classList.contains("open");
 
-                    masterLinks.hidden = !isOpening;
-
-                    masterTrigger.setAttribute(
-                        "aria-expanded",
-                        String(isOpening)
-                    );
-
-                });
-
-                // Fermeture avec la touche Échap
-                masterTrigger.addEventListener("keydown", event => {
-
-                    if (event.key === "Escape") {
-                        masterLinks.hidden = true;
-                        masterTrigger.setAttribute("aria-expanded", "false");
-                        masterTrigger.focus();
+                    if (isOpen) {
+                        closeMobileMenu();
+                    } else {
+                        openMobileMenu();
                     }
 
                 });
 
-                // Fermeture du menu après sélection d'une page
+
+                // Fermeture avec Échap
+                mobileMenu.addEventListener("keydown", event => {
+
+                    if (
+                        event.key === "Escape" &&
+                        mobileMenu.classList.contains("open")
+                    ) {
+                        event.preventDefault();
+                        closeMobileMenu(true);
+                    }
+
+                });
+
+
+                // Fermeture après sélection d'une page
                 masterLinks.querySelectorAll("a").forEach(link => {
 
                     link.addEventListener("click", () => {
-                        masterLinks.hidden = true;
-                        masterTrigger.setAttribute("aria-expanded", "false");
+                        closeMobileMenu();
                     });
 
                 });
@@ -124,7 +156,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (footerContainer) {
         try {
             const footerUrl = basePath + "components/footer.html";
-
             const response = await fetch(footerUrl);
 
             if (!response.ok) {
@@ -133,7 +164,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             footerContainer.innerHTML = await response.text();
 
-            // Corriger les liens du footer
+            // Correction des chemins des liens
             footerContainer.querySelectorAll("[data-route]").forEach(link => {
                 link.href = basePath + link.dataset.route;
             });

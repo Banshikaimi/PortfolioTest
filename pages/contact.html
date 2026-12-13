@@ -211,91 +211,80 @@
                             préparer votre message.
                         </p>
 
-                        <form id="contactForm" class="contact-form">
+                        
+<form id="contactForm" class="contact-form">
 
-                            <div class="contact-form-group">
+    <div class="contact-form-group">
+        <label for="contact-name">
+            Votre nom (obligatoire)
+        </label>
+        <input
+            type="text"
+            id="contact-name"
+            name="name"
+            placeholder="Votre nom"
+            autocomplete="name"
+            required>
+    </div>
 
-                                <label for="contact-name">
-                                    Votre nom
-                                </label>
+    <div class="contact-form-group">
+        <label for="contact-email">
+            Votre adresse e-mail (obligatoire)
+        </label>
+        <input
+            type="email"
+            id="contact-email"
+            name="email"
+            placeholder="exemple@email.com"
+            autocomplete="email"
+            required>
+    </div>
 
-                                <input
-                                    type="text"
-                                    id="contact-name"
-                                    name="name"
-                                    placeholder="Votre nom"
-                                    required>
+    <div class="contact-form-group">
+        <label for="contact-subject">
+            Sujet (obligatoire)
+        </label>
+        <input
+            type="text"
+            id="contact-subject"
+            name="subject"
+            placeholder="Objet de votre message"
+            required>
+    </div>
 
-                            </div>
+    <div class="contact-form-group">
+        <label for="contact-message">
+            Votre message (obligatoire)
+        </label>
+        <textarea
+            id="contact-message"
+            name="message"
+            rows="6"
+            placeholder="Écrivez votre message ici..."
+            required></textarea>
+    </div>
 
+    <button type="submit" class="contact-submit-button">
+        Préparer mon message
+        <span aria-hidden="true">→</span>
+    </button>
 
-                            <div class="contact-form-group">
+    <p
+        id="contact-form-status"
+        class="contact-form-status"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true">
+    </p>
 
-                                <label for="contact-email">
-                                    Votre adresse e-mail
-                                </label>
+    <p class="contact-form-legal">
+        Ce formulaire ouvrira votre logiciel de messagerie
+        avec un message prérempli. L'envoi devra être confirmé
+        depuis celui-ci.
+    </p>
 
-                                <input
-                                    type="email"
-                                    id="contact-email"
-                                    name="email"
-                                    placeholder="exemple@email.com"
-                                    required>
+</form>
 
-                            </div>
-
-
-                            <div class="contact-form-group">
-
-                                <label for="contact-subject">
-                                    Sujet
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="contact-subject"
-                                    name="subject"
-                                    placeholder="Objet de votre message"
-                                    required>
-
-                            </div>
-
-
-                            <div class="contact-form-group">
-
-                                <label for="contact-message">
-                                    Votre message
-                                </label>
-
-                                <textarea
-                                    id="contact-message"
-                                    name="message"
-                                    rows="6"
-                                    placeholder="Écrivez votre message ici..."
-                                    required>
-                                </textarea>
-
-                            </div>
-
-
-                            <button type="submit" class="contact-submit-button">
-                                Préparer mon message
-                                <span>→</span>
-                            </button>
-
-                            <p
-                                id="contact-form-status"
-                                class="contact-form-status"
-                                aria-live="polite">
-                            </p>
-
-                            <p class="contact-form-legal">
-                                Ce formulaire ouvrira votre logiciel de
-                                messagerie avec un message prérempli.
-                                L'envoi devra être confirmé depuis celui-ci.
-                            </p>
-
-                        </form>
 
                     </div>
 
